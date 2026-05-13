@@ -1,0 +1,1618 @@
+/**
+ * Auction Archive Styles
+ *
+ * Header, toolbar (search + filters/sort/view), filter drawer,
+ * tile grid, numbered pagination.
+ * Tile card markup is styled by auction-carousel.css (shared).
+ *
+ * Brand palette:
+ *   #782112  dark rust (Filters button, accents)
+ *   #094a2d  deep green (primary CTA, used on tiles)
+ *   #f5f1ea  cream background (page)
+ *   #efeae1  soft beige (current page chip)
+ *   #1a1a1a  near-black text
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   ARCHIVE WRAPPER
+   ============================================ */
+
+.cca-archive {
+    /* Filters button CTA. Isolated to that single button — other accents use
+       --cca-archive-accent (green). */
+    --cca-archive-rust: #BD5A0A;
+    --cca-archive-rust-hover: #9a4808;
+    --cca-archive-green: #094a2d;
+    --cca-archive-accent: #094a2d;
+    --cca-archive-accent-hover: #063a22;
+    --cca-archive-dropdown-border: #B2ADAA;
+    --cca-archive-cream: #f5f1ea;
+    --cca-archive-beige: #efeae1;
+    --cca-archive-ink: #1a1a1a;
+    --cca-archive-muted: #6b6b6b;
+    --cca-archive-divider: rgba(11, 74, 45, 0.25);
+    --cca-archive-divider-strong: rgba(11, 74, 45, 0.45);
+
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 40px 50px 80px;
+    background: transparent;
+    color: var(--cca-archive-ink);
+    font-family: 'Gros Venture', sans-serif;
+    box-sizing: border-box;
+}
+
+/* Force Gros Venture on every element inside the archive.
+   Use html-body prefix to beat theme !important rules on heading/button/input selectors. */
+html body .cca-archive,
+html body .cca-archive *,
+html body .cca-archive input,
+html body .cca-archive button,
+html body .cca-archive select,
+html body .cca-archive textarea,
+html body .cca-archive h1,
+html body .cca-archive h2,
+html body .cca-archive h3,
+html body .cca-archive .cca-archive-dropdown-menu,
+html body .cca-archive .cca-archive-dropdown-menu * {
+    font-family: 'Gros Venture', sans-serif !important;
+}
+
+/* Respect the hidden attribute — Woodmart sets display: block/flex on elements,
+   which would keep the loading spinner / collapsed filter panel visible. */
+html body .cca-archive [hidden] {
+    display: none !important;
+}
+
+/* Kill theme link-hover color on tile titles + action links inside the archive.
+   Woodmart applies a red hover on <a>; these are decorative tiles that must stay
+   monochrome. Use high specificity rather than !important where we can. */
+.cca-archive .cca-carousel-title a,
+.cca-archive .cca-carousel-title a:hover,
+.cca-archive .cca-carousel-title a:focus,
+.cca-archive .cca-carousel-title a:active {
+    color: #000000;
+}
+
+/* Because the archive page itself is now white, the tile's hover-white background
+   would be invisible. Swap in a soft beige so hover is still legible. */
+.cca-archive .cca-carousel-card:hover {
+    background-color: var(--cca-archive-beige);
+}
+
+.cca-archive *,
+.cca-archive *::before,
+.cca-archive *::after {
+    box-sizing: border-box;
+}
+
+/* ============================================
+   HEADER / TITLE
+   ============================================ */
+
+.cca-archive-header {
+    text-align: center;
+    padding: 20px 0 40px;
+}
+
+.cca-archive-title {
+    margin: 0;
+    font-family: 'Gros Venture', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    color: var(--cca-archive-ink);
+}
+
+/* ============================================
+   TOOLBAR — Search + Filters + Sort + View
+   ============================================ */
+
+.cca-archive-toolbar {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    padding: 20px 0 8px;
+}
+
+/* When search is moved to its own shortcode, push actions to the right */
+.cca-archive-toolbar.cca-archive-toolbar-no-search {
+    justify-content: flex-end;
+}
+
+/* Standalone toolbar wrapper — slimmer padding since the grid shortcode renders below it */
+html body .cca-archive.cca-archive-toolbar-standalone {
+    padding-top: 20px;
+    padding-bottom: 10px;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* When a standalone toolbar exists elsewhere on the page, hide the inline
+   toolbar + filter panel inside the grid wrapper to avoid duplicate controls. */
+.cca-archive.cca-archive-has-external-toolbar > .cca-archive-toolbar,
+.cca-archive.cca-archive-has-external-toolbar > #cca-archive-filter-panel {
+    display: none !important;
+}
+
+/* When the archive is rendered with show_toolbar="no" it outputs no toolbar at all */
+.cca-archive.cca-archive-no-toolbar {
+    padding-top: 10px;
+}
+
+/* Search field — 40px tall with only a bottom 0.5px #b2adaa underline.
+   "SEARCH" is rendered as the input placeholder (Gros Ventre Regular 9px
+   tracking 1.62px, centered), matching Figma. */
+.cca-archive-search {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    border-bottom: 0.5px solid #b2adaa;
+    padding: 0 36px 0 10px;
+}
+
+/* Hide the visually-rendered label — Figma uses the placeholder instead. */
+.cca-archive-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Use !important to win over theme form styles (Woodmart adds its own
+   border, radius, padding, and box-shadow to every input[type=search]). */
+.cca-archive .cca-archive-search-input,
+.cca-archive .cca-archive-search-input:focus,
+.cca-archive .cca-archive-search-input:hover {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase;
+    color: #090708 !important;
+    width: auto;
+}
+
+.cca-archive .cca-archive-search-input::placeholder {
+    color: #090708;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    opacity: 1;
+}
+
+.cca-archive-search-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #090708;
+    pointer-events: none;
+}
+
+/* Toolbar button group */
+.cca-archive-toolbar-actions {
+    display: flex;
+    gap: 15px;
+    align-items: stretch;
+    flex-shrink: 0;
+}
+
+/* Shared button shell for Filters / Sort / View triggers.
+   Figma: 40px tall, 92px wide, p:10px, gap:5px,
+   text Gros Ventre Regular 9px tracking ~0.18em. */
+.cca-archive-filters-btn,
+.cca-archive-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 40px;
+    width: 92px;
+    padding: 10px;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.cca-archive .cca-archive-filters-btn,
+.cca-archive .cca-archive-filters-btn:link,
+.cca-archive .cca-archive-filters-btn:visited {
+    background: var(--cca-archive-rust) !important;
+    color: #fffdfc !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.cca-archive .cca-archive-filters-btn:hover,
+.cca-archive .cca-archive-filters-btn:focus,
+.cca-archive .cca-archive-filters-btn:focus-visible,
+.cca-archive .cca-archive-filters-btn:active {
+    background: var(--cca-archive-rust-hover) !important;
+    border-color: var(--cca-archive-rust-hover) !important;
+    color: #ffffff !important;
+    outline: none !important;
+}
+
+/* Sort / View triggers — 0.5px neutral border + caret */
+.cca-archive .cca-archive-dropdown-trigger,
+.cca-archive .cca-archive-dropdown-trigger:link,
+.cca-archive .cca-archive-dropdown-trigger:visited {
+    color: #090708 !important;
+    background: transparent !important;
+    border: 0.5px solid var(--cca-archive-dropdown-border) !important;
+    box-shadow: none !important;
+}
+
+.cca-archive .cca-archive-dropdown-trigger svg {
+    width: 10px;
+    height: 6px;
+    color: #090708;
+}
+
+.cca-archive-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 11px;
+    background: #ffffff;
+    color: var(--cca-archive-ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+/* ============================================
+   DROPDOWNS (Sort / View)
+   ============================================ */
+
+.cca-archive-dropdown {
+    position: relative;
+}
+
+.cca-archive-dropdown-trigger:hover,
+.cca-archive-dropdown-trigger:focus-visible {
+    border-color: var(--cca-archive-ink);
+    outline: none;
+}
+
+.cca-archive-dropdown-trigger:hover svg,
+.cca-archive-dropdown-trigger:focus-visible svg {
+    color: var(--cca-archive-ink);
+}
+
+.cca-archive-dropdown.is-open .cca-archive-dropdown-trigger {
+    border-color: var(--cca-archive-ink);
+}
+
+.cca-archive-dropdown.is-open .cca-archive-dropdown-trigger svg {
+    color: var(--cca-archive-ink);
+}
+
+.cca-archive-dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    margin: 0 !important;
+    padding: 6px 0 !important;
+    list-style: none !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    min-width: 220px;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+/* Neutralise theme list-row striping / borders / background on dropdown rows. */
+html body .cca-archive-dropdown-menu > li,
+html body .cca-archive-dropdown-menu > li:nth-child(even),
+html body .cca-archive-dropdown-menu > li:nth-child(odd) {
+    background: #ffffff !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+html body .cca-archive-dropdown-menu > li::before,
+html body .cca-archive-dropdown-menu > li::after {
+    content: none !important;
+    display: none !important;
+}
+
+.cca-archive-dropdown.is-open .cca-archive-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+html body .cca-archive-dropdown-option,
+html body .cca-archive-dropdown-option:link,
+html body .cca-archive-dropdown-option:visited {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 18px !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--cca-archive-ink) !important;
+    text-align: left;
+    transition: background-color 0.12s ease;
+    line-height: 1.4 !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+html body .cca-archive-dropdown-option:hover:not([disabled]),
+html body .cca-archive-dropdown-option:focus,
+html body .cca-archive-dropdown-option:focus-visible {
+    background: var(--cca-archive-beige) !important;
+    outline: none !important;
+    color: var(--cca-archive-ink) !important;
+}
+
+.cca-archive-dropdown-option.is-active {
+    color: var(--cca-archive-accent);
+    font-weight: 600;
+}
+
+.cca-archive-dropdown-option[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.cca-archive-badge-soon {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 2px 8px;
+    background: var(--cca-archive-beige);
+    color: var(--cca-archive-muted);
+    border-radius: 100px;
+}
+
+/* ============================================
+   META / COUNT
+   ============================================ */
+
+.cca-archive-meta {
+    display: flex;
+    justify-content: flex-end;
+    padding: 14px 0 22px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cca-archive-muted);
+}
+
+.cca-archive-count strong {
+    color: var(--cca-archive-ink);
+    font-weight: 600;
+}
+
+/* ============================================
+   BODY / GRID
+   ============================================ */
+
+.cca-archive-body {
+    position: relative;
+    min-height: 300px;
+}
+
+/* Override carousel wrapper padding inside the archive — header already pads */
+.cca-archive-body .cca-auction-grid-wrapper {
+    padding: 0;
+}
+
+.cca-archive-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 80px;
+    background: rgba(246, 241, 237, 0.65);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.cca-archive-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(11, 74, 45, 0.18);
+    border-top-color: var(--cca-archive-green);
+    border-radius: 50%;
+    animation: cca-archive-spin 0.7s linear infinite;
+}
+
+@keyframes cca-archive-spin {
+    to { transform: rotate(360deg); }
+}
+
+.cca-archive-body.is-loading .cca-auction-grid {
+    opacity: 0.45;
+    transition: opacity 0.15s ease;
+}
+
+.cca-archive-empty {
+    grid-column: 1 / -1;
+    padding: 80px 20px;
+    text-align: center;
+    color: var(--cca-archive-muted);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   PAGINATION — 01 02 03 … with chevrons
+   ============================================ */
+
+.cca-archive-pagination-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 60px 0 20px;
+}
+
+.cca-archive-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 29px;
+}
+
+.cca-archive-page-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #090708;
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.cca-archive-page-arrow svg {
+    width: 12px;
+    height: 22px;
+}
+
+.cca-archive-page-arrow:hover:not([disabled]) {
+    color: var(--cca-archive-accent);
+}
+
+.cca-archive-page-arrow[disabled] {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.cca-archive-page-list {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cca-archive-page-item,
+.cca-archive-page-gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cca-archive-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #090708;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    font-variant-numeric: tabular-nums;
+}
+
+.cca-archive-page-link:hover {
+    color: var(--cca-archive-accent);
+}
+
+.cca-archive-page-item.is-current .cca-archive-page-link {
+    background: #f3eee8;
+    color: #090708;
+    cursor: default;
+}
+
+.cca-archive-page-gap {
+    min-width: 24px;
+    color: var(--cca-archive-muted);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    user-select: none;
+}
+
+/* ============================================
+   FILTER PANEL (inline dropdown)
+   ============================================ */
+
+.cca-archive-filter-panel {
+    position: relative;
+    margin: 0 0 24px;
+    border-top: 1px solid #AAAAAA;
+    border-bottom: 1px solid #AAAAAA;
+    background: transparent;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease, margin 0.25s ease, border-color 0.25s ease;
+}
+
+.cca-archive-filter-panel.is-open {
+    max-height: 600px;
+    opacity: 1;
+}
+
+.cca-archive-filter-panel-inner {
+    padding: 28px 0 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-top: 0 !important;
+}
+
+.cca-archive-filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.cca-archive-filter-row-split {
+    grid-template-columns: 2fr 1fr;
+}
+
+.cca-archive-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cca-archive-filter-label {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 17px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cca-archive-ink);
+}
+
+/* Select control: full 1px #B2ADAA box border, white bg, 10px padding.
+   Text centered, Gros Venture 400 / 9px per spec. */
+.cca-archive-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #B2ADAA;
+    padding: 10px;
+}
+
+.cca-archive-select.is-disabled {
+    background: #ffffff;
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+html body .cca-archive .cca-archive-select-input {
+    flex: 1 1 auto;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #ffffff !important;
+    border: 0 !important;
+    outline: none;
+    padding: 0 20px;
+    font-family: 'Gros Venture', sans-serif !important;
+    font-weight: 400;
+    font-size: 9px;
+    line-height: 100%;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-align-last: center;
+    text-transform: uppercase;
+    color: #090708;
+    cursor: pointer;
+    box-shadow: none !important;
+}
+
+.cca-archive-select-input:disabled {
+    cursor: not-allowed;
+    color: #090708;
+}
+
+.cca-archive-select-chevron {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #090708;
+}
+
+.cca-archive-select-soon {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cca-archive-muted);
+}
+
+/* Year range slider. */
+.cca-archive-range {
+    position: relative;
+    height: 44px;
+    padding: 20px 8px 0;
+    box-sizing: border-box;
+}
+
+.cca-archive-range-track {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 28px;
+    height: 1px;
+    background: #AAAAAA;
+}
+
+.cca-archive-range-fill {
+    position: absolute;
+    top: -1px;
+    height: 3px;
+    background: var(--cca-archive-green);
+}
+
+.cca-archive-range-input {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 18px;
+    width: calc(100% - 16px);
+    height: 24px;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: none;
+    margin: 0;
+    z-index: 2;
+}
+
+.cca-archive-range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--cca-archive-green);
+    border: 0;
+    border-radius: 0;
+    transform: rotate(45deg);
+    cursor: pointer;
+    pointer-events: auto;
+    margin-top: -6px;
+}
+
+.cca-archive-range-input::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: var(--cca-archive-green);
+    border: 0;
+    border-radius: 0;
+    transform: rotate(45deg);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.cca-archive-range-input::-webkit-slider-runnable-track {
+    background: transparent;
+    height: 1px;
+}
+
+.cca-archive-range-input::-moz-range-track {
+    background: transparent;
+    height: 1px;
+}
+
+.cca-archive-range-input:focus {
+    outline: none;
+}
+
+.cca-archive-range-input-max {
+    z-index: 3;
+}
+
+.cca-archive-range-value {
+    position: absolute;
+    top: 40px;
+    transform: translateX(-50%);
+    font-family: 'Gros Venture', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--cca-archive-ink);
+    white-space: nowrap;
+}
+
+.cca-archive-range-value-min {
+    top: 40px;
+}
+
+.cca-archive-range-value-max {
+    top: 0;
+}
+
+/* Panel footer: single centered Update button, no inner border. */
+.cca-archive-filter-panel-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 0 22px;
+    margin-top: 8px;
+    border-top: 0 !important;
+}
+
+.cca-archive-filter-reset,
+.cca-archive-filter-update {
+    background: transparent;
+    border: 0;
+    padding: 6px 14px;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cca-archive-ink);
+    cursor: pointer;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.cca-archive-filter-reset {
+    opacity: 0.65;
+}
+
+.cca-archive-filter-reset:hover {
+    opacity: 1;
+}
+
+.cca-archive-filter-update:hover {
+    color: var(--cca-archive-green);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media screen and (max-width: 991px) {
+    .cca-archive {
+        padding: 30px 24px 60px;
+    }
+
+    .cca-archive-title {
+        font-size: 16px;
+        letter-spacing: 0.22em;
+    }
+
+    .cca-archive-toolbar {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .cca-archive-search {
+        padding-right: 32px;
+    }
+
+    .cca-archive-search-label {
+        margin-right: 14px;
+    }
+
+    .cca-archive-toolbar-actions {
+        justify-content: flex-end;
+    }
+
+    .cca-archive-filters-btn,
+    .cca-archive-dropdown-trigger {
+        padding: 0 16px;
+    }
+
+    .cca-archive-dropdown-menu {
+        right: auto;
+        left: 0;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .cca-archive {
+        padding: 22px 16px 48px;
+    }
+
+    .cca-archive-header {
+        padding: 10px 0 20px;
+    }
+
+    .cca-archive-toolbar-actions {
+        flex-wrap: wrap;
+    }
+
+    .cca-archive-filters-btn,
+    .cca-archive-dropdown-trigger {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .cca-archive-pagination {
+        gap: 4px;
+    }
+
+    .cca-archive-page-link {
+        min-width: 32px;
+        height: 32px;
+        font-size: 12px;
+        padding: 0 6px;
+    }
+
+    .cca-archive-page-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Filter panel: stack each field full-width on mobile. */
+    .cca-archive-filter-panel.is-open {
+        max-height: 1400px;
+    }
+
+    .cca-archive-filter-panel-inner {
+        padding: 22px 0 6px;
+        gap: 18px;
+    }
+
+    .cca-archive-filter-row,
+    .cca-archive-filter-row-split {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .cca-archive-filter-panel-footer {
+        gap: 16px;
+        padding: 18px 0 16px;
+    }
+
+    /* Tile grid: single column, 8 per page naturally stack. */
+    .cca-archive-body .cca-auction-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ============================================
+   LIST VIEW (table)
+   Matches Figma node 1:1932 — 85px rows on #f6f1ed with
+   7 cells separated by #aaa 0.5px vertical dividers.
+   Fixed cell widths: 480 / 120 / 120 / 120 / 120 / 120 / 198.
+   ============================================ */
+
+.cca-archive-list-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.cca-archive-list {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    background: transparent;
+    table-layout: fixed;
+}
+
+/* Column sizing. Total = 1298 (at 1308 container roughly matches Figma). */
+.cca-archive-list col.cca-archive-list-col-vitola    { width: 480px; }
+.cca-archive-list col.cca-archive-list-col-bid       { width: 120px; }
+.cca-archive-list col.cca-archive-list-col-bidcount  { width: 120px; }
+.cca-archive-list col.cca-archive-list-col-status    { width: 120px; }
+.cca-archive-list col.cca-archive-list-col-time      { width: 120px; }
+.cca-archive-list col.cca-archive-list-col-location  { width: 120px; }
+.cca-archive-list col.cca-archive-list-col-actions   { width: 198px; }
+
+/* Column header row sits above the data on the page cream background.
+   Labels are left-aligned with a 15px cell-edge indent per Figma. */
+.cca-archive-list-head th {
+    padding: 0 10px 16px 15px;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 17px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #090708;
+    background: transparent;
+    border: 0 !important;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.cca-archive-list-head th.cca-archive-list-th-vitola {
+    padding-left: 0;
+}
+
+
+/* Row: alternating zebra stripe — odd #F6F1ED cream, even #FFFDFC near-white.
+   Boosted specificity + !important to beat theme/Woodmart table striping rules.
+   Applied at both row and cell level so it survives any td default backgrounds. */
+html body .cca-archive .cca-archive-list .cca-archive-list-body tr:nth-child(odd),
+html body .cca-archive .cca-archive-list .cca-archive-list-body tr:nth-child(odd) > td {
+    background-color: #f6f1ed !important;
+}
+
+html body .cca-archive .cca-archive-list .cca-archive-list-body tr:nth-child(even),
+html body .cca-archive .cca-archive-list .cca-archive-list-body tr:nth-child(even) > td {
+    background-color: #fffdfc !important;
+}
+
+/* Each cell is 85px tall with a 56px vertical divider on its left edge
+   (the divider does NOT span the full row height — it stays inside the
+   56px content band, leaving ~14.5px of cream above and below). */
+.cca-archive-list-cell {
+    position: relative;
+    height: 85px;
+    padding: 10px;
+    vertical-align: middle;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #090708;
+    border: 0 !important;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cca-archive-list-cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 0.5px;
+    height: 56px;
+    background: #aaaaaa;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Vitola cell — thumbnail + 2-line title, left-aligned.
+   No left divider on the first cell (row starts flush to the page). */
+.cca-archive-list-vitola {
+    text-align: left;
+    padding: 10px 20px;
+}
+
+.cca-archive-list-cell.cca-archive-list-vitola::before {
+    display: none;
+}
+
+.cca-archive-list-vitola-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cca-archive-list-vitola-link:hover .cca-archive-list-title,
+.cca-archive-list-vitola-link:focus .cca-archive-list-title {
+    color: #094a2d;
+}
+
+.cca-archive-list-thumb {
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #ece6db;
+    display: block;
+}
+
+.cca-archive-list-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+}
+
+.cca-archive-list-title {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: color 0.15s ease;
+    white-space: normal;
+}
+
+.cca-archive-list-title-primary,
+.cca-archive-list-title-secondary {
+    display: block;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    line-height: 18px;
+    text-transform: uppercase;
+    color: #090708;
+}
+
+/* Current Bid cell — plain light text with optional currency suffix. */
+.cca-archive-list-bid,
+.cca-archive-list-bidcount {
+    line-height: 1;
+}
+
+.cca-archive-list-bid .woocommerce-Price-amount,
+.cca-archive-list-bid bdi {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: #090708;
+}
+
+.cca-archive-list-currency {
+    margin-left: 4px;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+
+/* Status pill — pale sage chip with green text for "LIVE". */
+.cca-archive-list-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    min-height: 23px;
+    border-radius: 100px;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: #e4e8e1;
+    color: #48714b;
+    white-space: nowrap;
+}
+
+.cca-archive-list-status-badge.is-ended {
+    background: rgba(9, 7, 8, 0.06);
+    color: #6b6b6b;
+}
+
+/* Time Left pill — near-transparent cream chip with dark text. */
+.cca-archive-list-time-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    min-height: 23px;
+    border: 0;
+    border-radius: 100px;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    background: rgba(255, 253, 252, 0.6);
+    color: #090708;
+    white-space: nowrap;
+}
+
+.cca-archive-list-time-pill.is-empty {
+    background: transparent;
+    color: #6b6b6b;
+}
+
+.cca-archive-list-location {
+    /* Inherits center + cell typography. */
+}
+
+/* Actions pill — bordered transparent chip with caret. */
+.cca-archive-list-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 10px;
+    min-height: 23px;
+    border: 1px solid #d7d3d0;
+    border-radius: 100px;
+    background: rgba(255, 253, 252, 0.1);
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #090708;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cca-archive-list-action:hover,
+.cca-archive-list-action:focus {
+    background: #090708;
+    border-color: #090708;
+    color: #ffffff;
+    outline: none;
+}
+
+.cca-archive-list-action svg {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 991px) {
+    .cca-archive-list {
+        table-layout: auto;
+    }
+
+    .cca-archive-list col.cca-archive-list-col-vitola,
+    .cca-archive-list col.cca-archive-list-col-bid,
+    .cca-archive-list col.cca-archive-list-col-bidcount,
+    .cca-archive-list col.cca-archive-list-col-status,
+    .cca-archive-list col.cca-archive-list-col-time,
+    .cca-archive-list col.cca-archive-list-col-location,
+    .cca-archive-list col.cca-archive-list-col-actions {
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .cca-archive-list-wrapper {
+        margin: 0 -10px;
+    }
+
+    .cca-archive-list-cell {
+        height: auto;
+        padding: 10px 8px;
+    }
+
+    .cca-archive-list-thumb {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cca-archive-list-vitola {
+        padding: 10px;
+    }
+}
+
+/* ============================================
+   GRID VIEW TILE — archive-scoped overrides
+   Matches Figma node 1:1921 (Frame 310). Homepage carousel keeps
+   its existing look because these rules only apply inside .cca-archive.
+   ============================================ */
+
+/* Card: solid near-white bg, 20px padding, no hover flash. */
+.cca-archive .cca-carousel-card {
+    background: #fffdfc;
+    padding: 20px;
+    gap: 22px;
+}
+
+.cca-archive .cca-carousel-card:hover {
+    background-color: #fffdfc;
+}
+
+/* Image: Figma spec is 400×350 inside a 437×20-padded tile → 8:7 aspect. */
+.cca-archive .cca-carousel-image {
+    aspect-ratio: 400 / 350;
+    background: #e8e5e0;
+}
+
+/* Badge row sits 17.45px from the top of the image, pushed right. */
+.cca-archive .cca-carousel-badge-row {
+    top: 17px;
+    left: 17px;
+    right: 17px;
+    gap: 5px;
+}
+
+/* Time-left pill: backdrop-blurred cream glass over the image, white text. */
+.cca-archive .cca-carousel-timer {
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.05),
+        rgba(0, 0, 0, 0.05)
+    ),
+    linear-gradient(
+        rgba(255, 253, 252, 0.1),
+        rgba(255, 253, 252, 0.1)
+    );
+    -webkit-backdrop-filter: blur(14.4px);
+    backdrop-filter: blur(14.4px);
+    height: 23px;
+    padding: 0 10px;
+    gap: 4px;
+    border-radius: 100px;
+}
+
+.cca-archive .cca-carousel-clock {
+    display: none; /* Figma tile has no clock icon next to the time. */
+}
+
+.cca-archive .cca-carousel-timer .cca-time-remaining {
+    color: #fffdfc;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+/* Live pill: translucent green chip with thin green-tinted border. */
+.cca-archive .cca-carousel-live-badge {
+    background: rgba(28, 215, 128, 0.3);
+    border: 0.5px solid rgba(46, 142, 97, 0.35);
+    -webkit-backdrop-filter: blur(14.4px);
+    backdrop-filter: blur(14.4px);
+    color: #fffdfc;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    height: 23px;
+    padding: 0 10px;
+    border-radius: 100px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Content section padding: Figma pulls title up to 22px below the image. */
+.cca-archive .cca-carousel-content {
+    padding: 0;
+    gap: 0;
+}
+
+.cca-archive .cca-carousel-title-section {
+    margin-bottom: 0;
+}
+
+.cca-archive .cca-carousel-title {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 22px;
+    letter-spacing: 0.2em;
+    color: #090708;
+    padding: 0 10px;
+}
+
+/* 0.5px horizontal line below title, above stats. */
+.cca-archive .cca-carousel-stats {
+    border-top: 0.5px solid #aaaaaa;
+    padding-top: 20px;
+    margin-top: 18px;
+    margin-bottom: 24px;
+    gap: 0;
+}
+
+.cca-archive .cca-carousel-stat-label {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 17px;
+    letter-spacing: 0.04em;
+    color: #090708;
+    margin-bottom: 8px;
+}
+
+.cca-archive .cca-carousel-stat-value,
+.cca-archive .cca-carousel-stat-value .woocommerce-Price-amount,
+.cca-archive .cca-carousel-stat-value bdi {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    color: #090708;
+}
+
+/* Bid Now button: 40px tall deep-green bar, thin small-caps label. */
+.cca-archive .cca-carousel-btn-bid,
+.cca-archive .cca-carousel-btn-buy {
+    background-color: #0b4a2d;
+    color: #fffdfc !important;
+    height: 40px;
+    padding: 10px !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+}
+
+.cca-archive .cca-carousel-btn-bid:hover,
+.cca-archive .cca-carousel-btn-buy:hover {
+    background-color: #063a22;
+    color: #fffdfc !important;
+}
+
+/* Quick View: underline-only, same 40px + 9px proportions as Bid Now. */
+.cca-archive .cca-carousel-btn-quickview {
+    background: transparent;
+    color: #090708;
+    height: 40px;
+    padding: 10px !important;
+    margin-bottom: 0;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    border-bottom: 1px solid #b2adaa;
+}
+
+.cca-archive .cca-carousel-btn-quickview:hover {
+    color: #094a2d;
+}
+
+/* View-only variant (no purchase permission): same 40px pill, no bg. */
+.cca-archive .cca-carousel-btn-view {
+    height: 40px;
+    padding: 10px !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    border-width: 1px;
+}
+
+@media screen and (max-width: 991px) {
+    .cca-archive .cca-carousel-card {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .cca-archive .cca-carousel-stats {
+        margin-bottom: 18px;
+    }
+}
+
+/* ============================================
+   LIST VIEW — MOBILE CARDS (Figma node 1:8221)
+   Stacked card per auction shown only on mobile.
+   The desktop table is hidden at this breakpoint.
+   ============================================ */
+
+.cca-archive-mlist {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .cca-archive .cca-archive-list {
+        display: none;
+    }
+
+    .cca-archive .cca-archive-list-wrapper {
+        margin: 0;
+        overflow-x: visible;
+    }
+
+    .cca-archive-mlist {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .cca-archive-mcard {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        padding: 15px;
+        border-bottom: 0.5px solid #aaaaaa;
+        background: transparent;
+    }
+
+    .cca-archive-mcard-body {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .cca-archive-mcard-body:hover .cca-archive-mcard-brand,
+    .cca-archive-mcard-body:focus .cca-archive-mcard-brand {
+        color: #094a2d;
+    }
+
+    .cca-archive-mcard-section {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .cca-archive-mcard-label {
+        margin: 0;
+        font-family: 'Roboto Condensed', 'Roboto', sans-serif;
+        font-weight: 600;
+        font-size: 9px;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #090708;
+    }
+
+    .cca-archive-mcard-brand {
+        margin: 0;
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-weight: 300;
+        font-size: 14px;
+        line-height: 1.2;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #090708;
+        transition: color 0.15s ease;
+    }
+
+    .cca-archive-mcard-edition {
+        margin: 0;
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-weight: 300;
+        font-size: 9px;
+        line-height: 1.4;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #090708;
+    }
+
+    .cca-archive-mcard-packaging {
+        margin: 0;
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-weight: 300;
+        font-size: 10px;
+        line-height: 15px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #090708;
+    }
+
+    .cca-archive-mcard-meta {
+        display: flex;
+        gap: 7px;
+        align-items: flex-start;
+    }
+
+    .cca-archive-mcard-meta-cell {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        overflow: hidden;
+    }
+
+    .cca-archive-mcard-value {
+        margin: 0;
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-weight: 300;
+        font-size: 10px;
+        line-height: 1.3;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #090708;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cca-archive-mcard-price .woocommerce-Price-amount,
+    .cca-archive-mcard-price bdi {
+        font-family: inherit;
+        font-weight: inherit;
+        font-size: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+    }
+
+    .cca-archive-mcard-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 30px;
+        padding: 10px;
+        background-color: #0b4a2d;
+        color: #fffdfc !important;
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-weight: 400;
+        font-size: 9px;
+        line-height: 1;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-align: center;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .cca-archive-mcard-cta:hover,
+    .cca-archive-mcard-cta:focus {
+        background-color: #094a2d;
+        color: #fffdfc !important;
+        outline: none;
+    }
+}

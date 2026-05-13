@@ -1,0 +1,602 @@
+/**
+ * Accessories Grid Styles
+ *
+ * Product tiles with sidebar filters
+ * 20% sidebar / 80% main content
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   WRAPPER LAYOUT - 20/80 Split
+   ============================================ */
+
+.cca-accessories-wrapper {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ============================================
+   SIDEBAR - 20% Width
+   ============================================ */
+
+.cca-accessories-sidebar {
+    flex: 0 0 20%;
+    max-width: 20%;
+    min-width: 180px;
+    position: sticky;
+    top: 60px;
+    align-self: flex-start;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+/* Filter Sections */
+.cca-filter-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cca-filter-section:last-child {
+    border-bottom: none;
+}
+
+.cca-filter-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 0.5px;
+    margin: 0 0 15px 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+/* Category Accordion */
+.cca-category-accordion {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.cca-accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f9f9f9;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cca-accordion-link {
+    flex: 1;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-accordion-link:hover {
+    color: #782112;
+}
+
+.cca-accordion-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: none;
+    border-left: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.cca-accordion-toggle:hover {
+    background-color: #f0f0f0;
+}
+
+.cca-accordion-icon {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #333333;
+    border-bottom: 2px solid #333333;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+    margin-top: -3px;
+}
+
+.cca-accordion-header.expanded .cca-accordion-icon,
+.cca-accordion-toggle[aria-expanded="true"] .cca-accordion-icon {
+    transform: rotate(-135deg);
+    margin-top: 3px;
+}
+
+/* Desktop: accordion content always visible */
+.cca-accordion-content {
+    max-height: 500px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+/* Hide toggle on desktop since content is always visible */
+.cca-accordion-toggle {
+    display: none;
+}
+
+/* Desktop: show toggle and enable accordion behavior only on mobile */
+@media screen and (min-width: 992px) {
+    .cca-accordion-content {
+        max-height: 500px !important;
+    }
+}
+
+/* Category List */
+.cca-category-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+.cca-category-item {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-category-item:last-child {
+    border-bottom: none;
+}
+
+.cca-category-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333333;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.cca-category-link:hover {
+    color: #782112;
+    background-color: #faf8f8;
+}
+
+.cca-category-item.active .cca-category-link {
+    color: #782112;
+    font-weight: 500;
+    background-color: #faf8f8;
+}
+
+/* Brand filter styles are in shared brand-filter.css */
+
+/* ============================================
+   MAIN CONTENT - 80% Width
+   ============================================ */
+
+.cca-accessories-main {
+    flex: 0 0 80%;
+    max-width: 80%;
+    min-width: 0;
+}
+
+/* Sorting Toolbar */
+.cca-accessories-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 33%;
+    margin-left: auto;
+}
+
+.cca-accessories-sorting-select {
+    padding: 8px 35px 8px 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    min-width: 180px;
+    transition: border-color 0.2s ease;
+}
+
+.cca-accessories-sorting-select:hover {
+    border-color: #782112;
+}
+
+.cca-accessories-sorting-select:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+/* ============================================
+   PRODUCTS GRID
+   ============================================ */
+
+.cca-accessories-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.cca-accessories-grid.cca-grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cca-accessories-grid.cca-grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ============================================
+   PRODUCT TILE
+   ============================================ */
+
+.cca-accessory-tile {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    height: 100%;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.cca-accessory-tile:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.cca-accessory-image {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%; /* 3:4 aspect ratio - compact rectangle */
+    overflow: hidden;
+    margin-bottom: 8px;
+    background-color: transparent;
+}
+
+.cca-accessory-image a {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cca-accessory-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: opacity 0.4s ease;
+    padding: 10px;
+}
+
+/* Hover image (first gallery image) */
+.cca-accessory-image .cca-accessory-hover-img {
+    opacity: 0;
+    z-index: 1;
+    background: #ffffff;
+}
+
+.cca-accessory-tile:hover .cca-accessory-image .cca-accessory-hover-img {
+    opacity: 1;
+}
+
+.cca-accessory-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+    text-align: center;
+}
+
+.cca-accessory-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin: 0 0 4px 0;
+    min-height: 0;
+}
+
+.cca-accessory-title a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-accessory-title a:hover {
+    color: #782112;
+}
+
+.cca-accessory-brand {
+    font-size: 14px;
+    color: #888888;
+    margin: 0 0 4px 0;
+    min-height: 0;
+}
+
+.cca-accessory-bottom {
+    margin-top: auto;
+}
+
+.cca-accessory-price {
+    font-size: 18px;
+    font-weight: 400;
+    color: #782112;
+    margin: 0 0 8px 0;
+}
+
+.cca-accessory-price .woocommerce-Price-amount {
+    color: #782112;
+}
+
+/* Add to Cart Button */
+.cca-accessory-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #782112;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: auto;
+}
+
+.cca-accessory-btn:hover {
+    background-color: #5a1a0d;
+    color: #ffffff;
+}
+
+.cca-accessory-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cca-accessory-btn.added {
+    background-color: #28a745;
+}
+
+/* View Button (no purchase permission) */
+.cca-accessory-btn-view {
+    background-color: #ffffff;
+    color: #782112;
+    border: 2px solid #782112;
+}
+
+.cca-accessory-btn-view:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+/* ============================================
+   LOAD MORE BUTTON
+   ============================================ */
+
+.cca-load-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.cca-load-more-btn {
+    padding: 15px 50px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 2px solid #782112;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cca-load-more-btn:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+.cca-load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cca-load-more-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* ============================================
+   NO PRODUCTS MESSAGE
+   ============================================ */
+
+.cca-no-products {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f9f9;
+}
+
+.cca-no-products p {
+    margin: 0;
+    font-size: 16px;
+    color: #666666;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media screen and (max-width: 1200px) {
+    .cca-accessories-grid.cca-grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cca-accessories-grid.cca-grid-cols-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .cca-accessories-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cca-accessories-sidebar {
+        flex: none;
+        max-width: 100%;
+        min-width: auto;
+        width: 100%;
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .cca-accessories-toolbar {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .cca-accessories-main {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .cca-filter-section {
+        margin-bottom: 15px;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .cca-filter-title {
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    /* Category accordion starts collapsed on mobile */
+    .cca-category-accordion {
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+    }
+
+    /* Show toggle button on mobile */
+    .cca-accordion-toggle {
+        display: flex;
+    }
+
+    .cca-accordion-content {
+        max-height: 0;
+    }
+
+    .cca-accordion-content.open {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+
+    /* Category list in accordion */
+    .cca-category-list {
+        display: block;
+    }
+
+    .cca-category-item {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .cca-category-item:last-child {
+        border-bottom: none;
+    }
+
+    .cca-category-link {
+        padding: 10px 15px;
+        border: none;
+        border-radius: 0;
+    }
+
+}
+
+@media screen and (max-width: 767px) {
+    .cca-accessories-grid.cca-grid-cols-3,
+    .cca-accessories-grid.cca-grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .cca-accessory-title {
+        font-size: 14px;
+    }
+
+    .cca-accessory-price {
+        font-size: 16px;
+    }
+
+    .cca-accessory-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .cca-load-more-btn {
+        padding: 12px 30px;
+        font-size: 13px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cca-accessories-grid.cca-grid-cols-3,
+    .cca-accessories-grid.cca-grid-cols-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-category-link:focus,
+.cca-accessory-btn:focus,
+.cca-load-more-btn:focus,
+.cca-accessories-sorting-select:focus,
+.cca-accordion-link:focus,
+.cca-accordion-toggle:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}

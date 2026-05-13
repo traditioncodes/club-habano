@@ -1,0 +1,1342 @@
+/**
+ * Custom Cigar Auction - Form Styles
+ *
+ * @package Custom_Cigar_Auction
+ * @version 2.0.0
+ */
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.cca-progress-bar {
+    margin-bottom: 40px;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.cca-progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: min-content;
+    gap: 0;
+}
+
+.cca-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+    flex-shrink: 0;
+}
+
+.cca-step.active,
+.cca-step.completed {
+    opacity: 1;
+}
+
+.cca-step-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ccc;
+    background: #fff;
+    color: #999;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.cca-step.active .cca-step-number {
+    border-color: #782112;
+    background: #782112;
+    color: #fff;
+}
+
+.cca-step.completed .cca-step-number {
+    border-color: #782112;
+    background: #782112;
+    color: #fff;
+}
+
+.cca-step-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #999;
+    white-space: nowrap;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.cca-step.active .cca-step-label {
+    color: #333;
+    font-weight: 600;
+}
+
+.cca-step.completed .cca-step-label {
+    color: #333;
+}
+
+.cca-step-line {
+    flex: 1 1 20px;
+    max-width: 40px;
+    min-width: 12px;
+    height: 2px;
+    background: #ddd;
+    margin: 0 12px;
+    transition: background 0.3s ease;
+}
+
+.cca-step-line.completed {
+    background: #782112;
+}
+
+/* ============================================
+   MULTI-STEP FORM PANELS
+   ============================================ */
+.cca-form-step {
+    display: none;
+}
+
+.cca-form-step.active {
+    display: block;
+}
+
+.cca-step-content {
+    padding: 10px 0 30px;
+}
+
+/* ============================================
+   STEP 1: SELECT CIGAR LAYOUT
+   ============================================ */
+.cca-field-row {
+    display: flex;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-field-row:first-child {
+    padding-top: 16px;
+}
+
+.cca-field-row:last-child {
+    border-bottom: none;
+}
+
+.cca-field-label {
+    flex: 0 0 40%;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    padding-right: 20px;
+}
+
+.cca-field-input {
+    flex: 1;
+}
+
+.cca-select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23666' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.cca-select:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+.cca-select:disabled {
+    background-color: #f9f9f9;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* Step 1/2 text inputs */
+.cca-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.2s ease;
+}
+
+.cca-input:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+/* Price input with currency */
+.cca-price-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.cca-price-input-wrap .cca-input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex: 1;
+}
+
+.cca-price-currency {
+    padding: 8px 14px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.cca-input::placeholder {
+    color: #aaa;
+}
+
+/* Radio button group */
+.cca-radio-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.cca-radio-group-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+/* Delivery Preference Conditional Pickers */
+.cca-delivery-country-picker {
+    margin-left: 28px;
+    padding: 14px 0 0;
+    width: calc(100% - 28px);
+}
+
+.cca-picker-hint {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 8px;
+}
+
+/* Multi-select Dropdown (Delivering To) */
+.cca-multiselect {
+    position: relative;
+}
+
+.cca-multiselect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    cursor: text;
+    transition: border-color 0.2s ease;
+}
+
+.cca-multiselect-tags:focus-within {
+    border-color: #782112;
+}
+
+.cca-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #f0e8e5;
+    color: #782112;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.cca-tag-remove {
+    background: none;
+    border: none;
+    color: #782112;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 0 0 2px;
+    opacity: 0.6;
+}
+
+.cca-tag-remove:hover {
+    opacity: 1;
+}
+
+.cca-multiselect-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 120px;
+    font-size: 14px;
+    padding: 4px 0;
+    background: transparent;
+}
+
+.cca-multiselect-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.cca-multiselect.cca-open .cca-multiselect-dropdown {
+    display: block;
+}
+
+.cca-multiselect.cca-open .cca-multiselect-tags {
+    border-radius: 4px 4px 0 0;
+    border-color: #782112;
+}
+
+.cca-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin: 0;
+    font-weight: normal;
+    font-size: 14px;
+    color: #333;
+    transition: background 0.15s ease;
+}
+
+.cca-dropdown-item:hover {
+    background: #f8f5f4;
+}
+
+.cca-dropdown-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #782112;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.cca-dropdown-worldwide {
+    font-weight: 600;
+    background: #faf8f7;
+}
+
+.cca-dropdown-divider {
+    height: 1px;
+    background: #eee;
+}
+
+.cca-dropdown-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.cca-dropdown-item.cca-hidden {
+    display: none;
+}
+
+/* Checkbox style for proxy bidding etc. */
+.cca-checkbox-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    font-weight: normal;
+}
+
+.cca-checkbox-item input[type="checkbox"] {
+    display: none;
+}
+
+.cca-checkbox-mark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    position: relative;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.cca-checkbox-item input[type="checkbox"]:checked + .cca-checkbox-mark {
+    background: #782112;
+    border-color: #782112;
+}
+
+.cca-checkbox-item input[type="checkbox"]:checked + .cca-checkbox-mark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.cca-checkbox-text {
+    font-size: 14px;
+    color: #333;
+}
+
+.cca-radio-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 14px;
+    color: #333;
+}
+
+.cca-radio-label input[type="radio"] {
+    display: none;
+}
+
+.cca-radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+}
+
+.cca-radio-label input[type="radio"]:checked + .cca-radio-custom {
+    border-color: #782112;
+}
+
+.cca-radio-label input[type="radio"]:checked + .cca-radio-custom::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #782112;
+}
+
+.cca-radio-text {
+    user-select: none;
+}
+
+/* Support message */
+.cca-support-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 0 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.cca-support-message i {
+    color: #999;
+    font-size: 15px;
+}
+
+.cca-support-message a {
+    color: #782112;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.cca-support-message a:hover {
+    color: #5c1a0e;
+    text-decoration: underline;
+}
+
+/* ============================================
+   STEP ACTIONS (Next/Back/Submit Buttons)
+   ============================================ */
+.cca-step-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #eee;
+}
+
+.cca-btn-next,
+.cca-btn-submit {
+    padding: 12px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    background: #782112;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.cca-btn-next:hover,
+.cca-btn-submit:hover {
+    background: #5c1a0e;
+}
+
+.cca-btn-prev {
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cca-btn-prev:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+/* ============================================
+   SECTION HEADINGS (Steps 2-4)
+   ============================================ */
+.cca-section-heading {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+/* ============================================
+   FORM CONTAINER
+   ============================================ */
+.cca-auction-form-area {
+    padding: 20px;
+    background: #fff;
+}
+
+.cca-auction-form {
+    max-width: 800px;
+}
+
+/* Form Fields */
+.cca-form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dokan-form-group {
+    margin-bottom: 0;
+}
+
+.dokan-form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+}
+
+.dokan-form-label .required {
+    color: #e74c3c;
+    margin-left: 3px;
+}
+
+.dokan-form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.dokan-form-control:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+.dokan-form-control[readonly] {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    color: #666;
+}
+
+.help-text {
+    margin: 5px 0 0 0;
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Textarea Field */
+.cca-field-row-textarea {
+    align-items: flex-start;
+}
+
+.cca-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.3s ease;
+}
+
+.cca-textarea:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+.cca-char-count {
+    text-align: right;
+    font-size: 12px;
+    color: #999;
+    margin-top: 4px;
+}
+
+.cca-char-count.cca-char-limit {
+    color: #e74c3c;
+}
+
+.content-half-part:last-child {
+    padding-left: 0px !important;
+}
+
+/* Image Upload Section */
+.cca-field-image-upload {
+    background: #fafafa;
+    padding: 20px;
+    border: 2px dashed #ddd;
+    text-align: center;
+}
+
+.cca-image-upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.cca-image-preview {
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.cca-image-preview:empty {
+    display: none;
+}
+
+.cca-image-preview-item {
+    position: relative;
+    max-width: 300px;
+    overflow: hidden;
+}
+
+.cca-image-preview-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.cca-remove-image {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(231, 76, 60, 0.9);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    padding: 0;
+}
+
+.cca-remove-image:hover {
+    background: rgba(192, 57, 43, 1);
+}
+
+.cca-upload-image-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-upload-image-btn i {
+    font-size: 16px;
+}
+
+/* Item Type Field */
+.cca-field-item-type select {
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    padding-right: 36px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+/* Country Fields (Read-only) */
+.cca-field-maker-country,
+.cca-field-cigar-country {
+    opacity: 0.8;
+}
+
+/* Form Actions */
+.cca-form-actions {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.dokan-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 0;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+}
+
+.dokan-btn:hover {
+    background: #f5f5f5;
+    border-color: #ccc;
+}
+
+.dokan-btn-theme {
+    background: #782112;
+    color: #fff;
+    border-color: #782112;
+}
+
+.dokan-btn-theme:hover {
+    background: #5c1a0e;
+    border-color: #5c1a0e;
+}
+
+/* Alerts */
+.dokan-alert {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    position: relative;
+}
+
+.dokan-alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+}
+
+.dokan-alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.dokan-alert ul {
+    margin: 10px 0 0 20px;
+}
+
+.dokan-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+}
+
+.dokan-close:hover {
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cca-auction-form-area {
+        padding: 15px;
+    }
+
+    .cca-form-fields {
+        gap: 15px;
+    }
+
+    .dokan-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        margin-left: 5px;
+    }
+
+    .cca-form-actions .dokan-right {
+        text-align: center;
+    }
+
+    .cca-form-actions .dokan-btn {
+        display: block;
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+/* Utility Classes */
+.dokan-clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.dokan-right {
+    float: right;
+}
+
+.dokan-left {
+    float: left;
+}
+
+/* Section Headers */
+.cca-cigar-fields-section h3,
+.cca-other-options-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+/* Product Title Preview */
+#cca_product_title_preview {
+    font-weight: 600;
+    color: #666;
+}
+
+#cca_product_title_preview:not(:placeholder-shown) {
+    color: #333;
+}
+
+/* Content Half Part for Two Column Layout */
+.content-half-part {
+    width: 48%;
+    float: left;
+    margin-right: 4%;
+}
+
+.content-half-part:nth-child(2n) {
+    margin-right: 0;
+}
+
+/* Loading state for dropdowns */
+select.loading {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Disabled state for dependent dropdowns */
+select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Dokan Dashboard Layout Compatibility */
+.dokan-dashboard-wrap .cca-auction-form-area {
+    background: #fff;
+    padding: 20px;
+}
+
+.dokan-dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dokan-dashboard-header .entry-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Product Edit Container (matches Dokan layout) */
+.product-edit-container {
+    margin-bottom: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+/* LEFT column: Title + Fields (60% width) */
+.product-edit-container .cca-left-column {
+    width: 58%;
+    float: left;
+    margin-right: 2%;
+}
+
+/* RIGHT column: Images (40% width) */
+.product-edit-container .cca-right-column {
+    width: 38%;
+    float: right;
+    margin-left: 2%;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .product-edit-container {
+        display: block;
+    }
+
+    .product-edit-container .cca-left-column,
+    .product-edit-container .cca-right-column {
+        width: 100% !important;
+        float: none !important;
+        margin: 0 !important;
+    }
+}
+
+/* ============================================
+   Image Instructions (Step 3)
+   ============================================ */
+.cca-image-instructions {
+    background: #faf6f3;
+    border: 1px solid #e8ddd6;
+    border-left: 4px solid #782112;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+
+.cca-image-instructions-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: #782112;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-image-instructions-header i {
+    font-size: 15px;
+}
+
+.cca-image-instructions-intro {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.cca-image-instructions-columns {
+    display: flex;
+    gap: 32px;
+}
+
+.cca-image-instructions-col {
+    flex: 1;
+}
+
+.cca-image-instructions-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cca-image-instructions-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cca-image-instructions-col ul li {
+    font-size: 13px;
+    color: #444;
+    padding: 3px 0 3px 18px !important;
+    position: relative;
+    line-height: 1.4;
+}
+
+.cca-image-instructions-col ul li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #782112;
+    position: absolute;
+    left: 0;
+    top: 5px;
+}
+
+.cca-image-instructions-note {
+    font-size: 12px;
+    color: #777;
+    font-style: italic;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+    .cca-image-instructions-columns {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cca-image-instructions {
+        padding: 16px 18px;
+    }
+}
+
+/* ============================================
+   Upload Sections (Step 3)
+   ============================================ */
+.cca-upload-section {
+    margin-bottom: 30px;
+}
+
+.cca-upload-heading {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-upload-info {
+    color: #999;
+    font-size: 14px;
+    cursor: help;
+}
+
+.cca-upload-box {
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.cca-upload-box:hover {
+    border-color: #bbb;
+    background: #f5f5f5;
+}
+
+.cca-upload-link {
+    color: #666;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+}
+
+.cca-upload-link:hover {
+    color: #782112;
+}
+
+/* Dokan Featured Image Upload */
+.dokan-feat-image-upload {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.dokan-feat-image-upload .instruction-inside {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.dokan-feat-image-upload .image-wrap {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+}
+
+.dokan-feat-image-upload .image-wrap img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.dokan-feat-image-upload .dokan-remove-feat-image {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(231, 76, 60, 0.9);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.dokan-hide {
+    display: none !important;
+}
+
+/* Product Gallery */
+.cca-gallery-upload-box .dokan-product-gallery {
+    margin-top: 0;
+}
+
+.dokan-product-gallery {
+    margin-top: 20px;
+}
+
+.product_images {
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 100px;
+    align-items: center;
+    justify-content: center;
+}
+
+.product_images li {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border: 2px dashed #ddd;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.product_images li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product_images li.add-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    width: auto;
+    height: auto;
+}
+
+.product_images li.add-image:hover {
+    background: transparent;
+}
+
+.product_images li .action-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(231, 76, 60, 0.9);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* Listing Disclaimer */
+.cca-disclaimer-section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 20px 24px;
+    background: #fdf8f6;
+    border: 1px solid #d4a08a;
+    border-left: 4px solid #782112;
+    border-radius: 0;
+}
+
+.cca-disclaimer-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.cca-disclaimer-label input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: #782112;
+}
+
+.cca-disclaimer-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.cca-disclaimer-text a {
+    color: #782112;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cca-disclaimer-text a:hover {
+    color: #5c1a0e;
+}
+
+/* ============================================
+   RESPONSIVE: Progress Bar
+   ============================================ */
+@media (max-width: 992px) {
+    .cca-step-label {
+        display: none;
+    }
+
+    .cca-step-line {
+        flex: 1 1 16px;
+        max-width: 30px;
+        min-width: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cca-progress-steps {
+        gap: 4px;
+    }
+
+    .cca-step-line {
+        flex: 1 1 10px;
+        max-width: 20px;
+        min-width: 6px;
+    }
+
+    .cca-step-number {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .cca-field-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .cca-field-label {
+        flex: none;
+        width: 100%;
+    }
+
+    .cca-field-input {
+        width: 100%;
+    }
+
+    .cca-step-actions {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .cca-btn-next,
+    .cca-btn-prev,
+    .cca-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+
+    .content-half-part {
+        width: 100%;
+        float: none;
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .cca-step-number {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .cca-step-line {
+        flex: 1 1 8px;
+        max-width: 14px;
+        min-width: 4px;
+    }
+}

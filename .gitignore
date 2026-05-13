@@ -1,0 +1,32 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code workspace state
+.claude/
+
+# Vendor plugin — install separately in wp-content/plugins/
+ultimate-woocommerce-auction-pro/
+
+# Logs
+*.log
+debug.log
+
+# Handoff doc — generated from HANDOFF.md, not versioned
+HANDOFF.docx
+
+# Node (if a build pipeline is ever added)
+node_modules/
+
+# Local environment / secrets — never commit
+wp-config-local.php
+.env
+.env.local
+.env.*.local

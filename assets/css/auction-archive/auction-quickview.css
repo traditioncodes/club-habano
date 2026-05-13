@@ -1,0 +1,627 @@
+/**
+ * Auction Quick View Drawer — matches Figma node 1:2675 (desktop only).
+ *
+ * Slides 796px right-side panel over the page when a tile's "Quick View"
+ * is clicked on desktop. On mobile (<= 991px) the JS does NOT intercept,
+ * so this stylesheet is effectively desktop-only — but we still scope the
+ * panel width to not exceed the viewport in case the drawer ever opens
+ * on a narrow viewport (e.g. resized window).
+ *
+ * Brand colours referenced from MEMORY.md palette:
+ *   #094a2d  — primary CTA deep green
+ *   #fffdfc  — cream
+ *   #f6f1ed  — paper / off-cream
+ *   #b2adaa  — divider
+ *   #090708  — ink
+ */
+
+/* ============================================
+   ROOT WRAPPER
+   ============================================ */
+
+.cca-quickview-drawer {
+    --cco-cream:   #fffdfc;
+    --cco-paper:   #f6f1ed;
+    --cco-ink:     #090708;
+    --cco-muted:   #6b6b6b;
+    --cco-divider: #b2adaa;
+    --cco-divider-soft: #d7d3d0;
+    --cco-green:   #094a2d;
+    --cco-green-hover: #063a22;
+    --cco-green-text:  #48714b;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    pointer-events: none; /* re-enabled per child */
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    color: var(--cco-ink);
+}
+
+.cca-quickview-drawer[hidden] {
+    display: none !important;
+}
+
+.cca-quickview-drawer.is-open {
+    pointer-events: auto;
+}
+
+body.cca-quickview-locked {
+    overflow: hidden;
+}
+
+/* ============================================
+   SCRIM
+   ============================================ */
+
+.cca-quickview-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 7, 8, 0.18);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
+    backdrop-filter: blur(8px) saturate(110%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    cursor: pointer;
+}
+
+.cca-quickview-drawer.is-open .cca-quickview-scrim {
+    opacity: 1;
+}
+
+/* ============================================
+   PANEL
+   ============================================ */
+
+.cca-quickview-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 796px;
+    max-width: 100vw;
+    background: var(--cco-cream);
+    box-shadow: -24px 0 48px rgba(9, 7, 8, 0.12);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.cca-quickview-drawer.is-open .cca-quickview-panel {
+    transform: translateX(0);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.cca-quickview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 32px 14px;
+    border-bottom: 0.5px solid var(--cco-divider);
+    flex-shrink: 0;
+}
+
+/* Win over Woodmart's button hover/focus — no background, no shadow ever. */
+.cca-quickview-close,
+.cca-quickview-close:hover,
+.cca-quickview-close:focus,
+.cca-quickview-close:focus-visible,
+.cca-quickview-close:active {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    outline: none !important;
+    cursor: pointer;
+    color: var(--cco-ink);
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    transition: color 0.15s ease;
+    text-transform: uppercase;
+}
+
+.cca-quickview-close-label {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.cca-quickview-close:hover .cca-quickview-close-label,
+.cca-quickview-close:focus-visible .cca-quickview-close-label {
+    color: var(--cco-green);
+}
+
+/* Watchlist + wishlist icons (top-right of header) */
+.cca-quickview-header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cca-quickview-icon-btn,
+.cca-quickview-icon-btn:link,
+.cca-quickview-icon-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 50%;
+    color: var(--cco-ink) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cca-quickview-icon-btn:hover,
+.cca-quickview-icon-btn:focus-visible {
+    background: var(--cco-paper) !important;
+    color: var(--cco-green) !important;
+    outline: none !important;
+}
+
+.cca-quickview-icon-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.cca-quickview-icon-btn.is-active {
+    color: var(--cco-green) !important;
+}
+
+.cca-quickview-icon-btn.is-active svg {
+    fill: currentColor;
+}
+
+.cca-quickview-icon-btn.is-busy {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Woodmart's .wd-wishlist-btn wraps the <a> in a <div>. Make the wrapper
+   render as the same 30×30 chip the watchlist button uses, and target the
+   inner <a> with our icon styling so Woodmart's added/loading states still
+   apply to the right element. */
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn:hover {
+    background: var(--cco-paper) !important;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a,
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a:link,
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a:visited {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    color: var(--cco-ink) !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+/* The text-span exists only so Woodmart's wishlist JS can swap its content
+   on add/remove (otherwise it nukes our SVG via $button.text()). It must
+   stay in the DOM but be invisible / off-flow. Use absolute positioning +
+   clip so even !important screen-reader-only patterns from Woodmart can't
+   reveal it visually. */
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a > span,
+.cca-quickview-wishlist-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    pointer-events: none;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a::before,
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a::after {
+    display: none !important;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn.added > a,
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a.added {
+    color: var(--cco-green) !important;
+}
+
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn.added svg,
+.cca-quickview-icon-btn-wrap.wd-wishlist-btn > a.added svg {
+    fill: currentColor;
+}
+
+/* ============================================
+   CONTENT (scrollable)
+   ============================================ */
+
+.cca-quickview-content {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 28px 54px 40px;
+    box-sizing: border-box;
+}
+
+/* Loading spinner */
+.cca-quickview-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+}
+
+.cca-quickview-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid rgba(9, 74, 45, 0.15);
+    border-top-color: var(--cco-green);
+    border-radius: 50%;
+    animation: cca-quickview-spin 0.7s linear infinite;
+}
+
+@keyframes cca-quickview-spin {
+    to { transform: rotate(360deg); }
+}
+
+.cca-quickview-error {
+    padding: 60px 24px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--cco-muted);
+}
+
+/* ============================================
+   BODY (rendered by AJAX)
+   ============================================ */
+
+.cca-quickview-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Time-remaining pill — Figma colors: bg #E4E8E1, text #48714B. */
+.cca-quickview-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 8px 14px;
+    border-radius: 100px;
+    background: #e4e8e1;
+    color: #48714b;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.cca-quickview-time .cca-quickview-clock {
+    color: #48714b;
+}
+
+.cca-quickview-clock {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+/* Title (two lines max) — Figma leaves ~46px of breathing room before the
+   bid block; this margin is on top of the body's default 20px gap. */
+.cca-quickview-title {
+    margin: 4px 0 22px !important;
+    padding: 0 !important;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 300 !important;
+    line-height: 34px !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: var(--cco-ink) !important;
+}
+
+/* Bid block + count */
+.cca-quickview-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+    margin-bottom: 0;
+}
+
+.cca-quickview-bid-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cca-quickview-bid-label {
+    font-family: 'Roboto Condensed', 'Gros Ventre', sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 17px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cco-green-text);
+}
+
+.cca-quickview-bid-value,
+.cca-quickview-bid-value .woocommerce-Price-amount,
+.cca-quickview-bid-value bdi {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    color: var(--cco-ink);
+}
+
+.cca-quickview-bid-count {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--cco-muted);
+}
+
+/* Hero image */
+.cca-quickview-image {
+    width: 100%;
+    aspect-ratio: 687 / 473;
+    background: var(--cco-paper);
+    overflow: hidden;
+    margin: 4px 0;
+}
+
+.cca-quickview-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    margin: 0 !important;
+}
+
+/* ============================================
+   BID FORM
+   ============================================ */
+
+.cca-quickview-bid-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0 0;
+}
+
+.cca-quickview-bid-form-label {
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: var(--cco-ink) !important;
+    margin: 0 !important;
+}
+
+.cca-quickview-bid-input {
+    width: 100%;
+    height: 41px;
+    padding: 10px;
+    background: var(--cco-cream);
+    border: 0.5px solid var(--cco-divider);
+    border-radius: 0;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--cco-ink);
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.cca-quickview-bid-input:focus {
+    border-color: var(--cco-green);
+    background: #ffffff;
+}
+
+.cca-quickview-bid-input::-webkit-outer-spin-button,
+.cca-quickview-bid-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.cca-quickview-bid-input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.cca-quickview-bid-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 41px;
+    padding: 10px;
+    background: var(--cco-green);
+    color: var(--cco-cream);
+    border: 0;
+    border-radius: 0;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    box-shadow: none !important;
+    transition: background-color 0.15s ease;
+}
+
+.cca-quickview-bid-submit:hover,
+.cca-quickview-bid-submit:focus {
+    background: var(--cco-green-hover);
+    color: var(--cco-cream);
+    outline: none;
+}
+
+.cca-quickview-bid-helper {
+    margin: 4px 0 0;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    color: var(--cco-muted);
+    text-align: center;
+}
+
+/* Inline success / error notice that appears after bid submission. */
+.cca-quickview-bid-notice {
+    margin: 8px 0 0;
+    padding: 12px 14px;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    text-align: center;
+}
+
+.cca-quickview-bid-notice[hidden] {
+    display: none !important;
+}
+
+.cca-quickview-bid-notice.is-success {
+    background: rgba(11, 74, 45, 0.08);
+    border-left: 2px solid var(--cco-green);
+    color: var(--cco-ink);
+}
+
+.cca-quickview-bid-notice.is-error {
+    background: rgba(189, 90, 10, 0.08);
+    border-left: 2px solid #bd5a0a;
+    color: var(--cco-ink);
+}
+
+.cca-quickview-bid-form.is-busy {
+    opacity: 0.85;
+}
+
+.cca-quickview-bid-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.cca-quickview-ended {
+    margin: 24px 0 0;
+    padding: 16px;
+    text-align: center;
+    background: var(--cco-paper);
+    color: var(--cco-muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ============================================
+   VIEW ALL DETAILS
+   ============================================ */
+
+.cca-quickview-details-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 40px;
+    padding: 10px;
+    margin-top: 12px;
+    background: transparent;
+    color: var(--cco-ink) !important;
+    border: 1px solid var(--cco-divider);
+    border-radius: 0;
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    line-height: 1 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cca-quickview-details-link:hover,
+.cca-quickview-details-link:focus-visible {
+    background: transparent !important;
+    color: var(--cco-green) !important;
+    border-color: var(--cco-green);
+    outline: none;
+}
+
+/* ============================================
+   RESPONSIVE — Drawer is desktop-only via JS, but if it opens on a
+   narrow viewport (e.g. user resizes after opening) keep it usable.
+   ============================================ */
+
+@media (max-width: 991px) {
+    .cca-quickview-panel {
+        width: 100vw;
+    }
+
+    .cca-quickview-content {
+        padding: 24px 24px 32px;
+    }
+
+    .cca-quickview-title {
+        font-size: 22px !important;
+        line-height: 28px !important;
+    }
+}

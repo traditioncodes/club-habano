@@ -1,0 +1,830 @@
+/* ============================================================
+   My Account — Desktop dashboard shell
+   Scoped to .woocommerce-account body class set by WooCommerce.
+   ============================================================ */
+
+body.woocommerce-account {
+    background-color: #f6f1ed;
+}
+
+/* Hide theme page-title heading ("MY ACCOUNT") above the dashboard. */
+body.woocommerce-account .page-title,
+body.woocommerce-account .wd-page-title,
+body.woocommerce-account .entry-title,
+body.woocommerce-account .woocommerce-account-title,
+body.woocommerce-account .wd-page-title-default,
+body.woocommerce-account .page-title-default {
+    display: none !important;
+}
+
+.woocommerce-account .cca-myaccount-sidebar,
+.woocommerce-account .cca-myaccount-dashboard {
+    --cca-ma-green: #094a2d;
+    --cca-ma-green-soft: #48714b;
+    --cca-ma-rust: #a84822;
+    --cca-ma-wine: #7a2c48;
+    --cca-ma-ink: #090708;
+    --cca-ma-muted: rgba(9, 7, 8, 0.5);
+    --cca-ma-border: #d7d3d0;
+    --cca-ma-cream: #f6f1ed;
+    --cca-ma-cream-soft: #fcfaf9;
+    --cca-ma-white: #fffdfc;
+    --cca-ma-pill-rust-bg: rgb(241, 187, 166);
+    --cca-ma-pill-green-bg: rgb(228, 232, 225);
+    --cca-ma-pill-wine-bg: rgba(255, 145, 198, 0.2);
+    --cca-ma-radius: 12px;
+    --cca-ma-radius-sm: 8px;
+    --cca-ma-font-display: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    --cca-ma-font-label: 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+    --cca-ma-font-serif: 'Gros Ventre', 'Gros Venture', serif;
+}
+
+/* ============================================================
+   Layout overrides — make the WC nav/content split match Figma.
+   ============================================================ */
+@media (min-width: 1025px) {
+    .woocommerce-account .woocommerce-MyAccount-navigation {
+        width: 331px;
+        flex: 0 0 331px;
+        max-width: 331px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .woocommerce-account .woocommerce-MyAccount-content {
+        width: auto;
+        flex: 1 1 auto;
+        max-width: none;
+        margin: 0;
+        padding: 0 0 0 60px;
+    }
+
+    .woocommerce-account .woocommerce {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+    }
+}
+
+/* ============================================================
+   Sidebar
+   ============================================================ */
+.cca-myaccount-sidebar {
+    background: var(--cca-ma-cream-soft);
+    border-radius: var(--cca-ma-radius);
+    padding: 50px 33px 30px;
+    min-height: 800px;
+    box-sizing: border-box;
+    color: var(--cca-ma-ink);
+    font-family: var(--cca-ma-font-serif);
+}
+
+.cca-myaccount-sidebar__user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 46px;
+}
+
+.cca-myaccount-sidebar__avatar {
+    width: 141px;
+    height: 141px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--cca-ma-cream);
+    margin-bottom: 21px;
+}
+
+.cca-myaccount-sidebar__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.cca-myaccount-sidebar__name {
+    font-family: var(--cca-ma-font-serif);
+    font-size: 18px;
+    line-height: 1.1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 0 7px;
+    color: var(--cca-ma-ink);
+    font-weight: 400;
+}
+
+.cca-myaccount-sidebar__handle {
+    font-family: var(--cca-ma-font-serif);
+    font-size: 12px;
+    line-height: 1.1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cca-ma-green-soft);
+    margin: 0;
+    font-weight: 400;
+}
+
+.cca-myaccount-sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.cca-myaccount-sidebar__link {
+    display: block;
+    padding: 13px 16px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--cca-ma-ink);
+    border-radius: var(--cca-ma-radius-sm);
+    transition: background-color 0.18s ease, color 0.18s ease;
+    font-family: var(--cca-ma-font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.cca-myaccount-sidebar__link:hover,
+.cca-myaccount-sidebar__link:focus {
+    background: var(--cca-ma-cream);
+    color: var(--cca-ma-ink);
+    text-decoration: none;
+}
+
+.cca-myaccount-sidebar__link.is-active {
+    background: var(--cca-ma-cream);
+    color: var(--cca-ma-ink);
+    font-weight: 600;
+}
+
+.cca-myaccount-sidebar__divider {
+    height: 1px;
+    background: var(--cca-ma-border);
+    margin: 28px -33px;
+    border: 0;
+}
+
+.cca-myaccount-sidebar__logout {
+    text-align: center;
+}
+
+.cca-myaccount-sidebar__logout .cca-myaccount-sidebar__link {
+    color: var(--cca-ma-muted);
+}
+
+/* ============================================================
+   Dashboard content
+   ============================================================ */
+.cca-myaccount-dashboard {
+    color: var(--cca-ma-ink);
+    font-family: var(--cca-ma-font-display);
+    padding-top: 30px;
+}
+
+.cca-myaccount-dashboard__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cca-ma-border);
+    margin-bottom: 30px;
+}
+
+.cca-myaccount-dashboard__title {
+    font-family: var(--cca-ma-font-display);
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    margin: 0 0 5px;
+    color: var(--cca-ma-ink);
+    font-weight: 500;
+}
+
+.cca-myaccount-dashboard__subtitle {
+    font-family: var(--cca-ma-font-display);
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: -0.01em;
+    color: var(--cca-ma-muted);
+    margin: 0;
+    max-width: 600px;
+    font-weight: 400;
+}
+
+.cca-myaccount-dashboard__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--cca-ma-border);
+    border-radius: 100px;
+    background: var(--cca-ma-white);
+    font-family: var(--cca-ma-font-label);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cca-ma-ink);
+    font-weight: 600;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.cca-myaccount-dashboard__date i {
+    font-size: 12px;
+}
+
+/* Header variant without a date pill (e.g. Watchlist page). */
+.cca-myaccount-dashboard__header--simple {
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 24px;
+}
+
+/* Header variant with toolbar inline on the right (Active Bids etc.) */
+.cca-myaccount-dashboard__header--with-controls {
+    align-items: center;
+}
+
+body.woocommerce-account .cca-myaccount-dashboard__header--with-controls .cca-myaccount-section__toolbar {
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Breadcrumb above the page title (Active Bids, etc.) */
+.cca-myaccount-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--cca-ma-font-serif);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    color: var(--cca-ma-green-soft);
+    text-transform: uppercase;
+    margin: 0 0 22px;
+}
+
+.cca-myaccount-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.cca-myaccount-breadcrumb a:hover,
+.cca-myaccount-breadcrumb a:focus {
+    color: var(--cca-ma-green);
+    text-decoration: none;
+}
+
+.cca-myaccount-breadcrumb__sep {
+    margin: 0 6px;
+    color: var(--cca-ma-green-soft);
+}
+
+/* Section that omits its own title row (table flush under the header). */
+.cca-myaccount-section--flush {
+    margin-top: 0;
+}
+
+/* Toolbar above a section's table — holds Filter/Sort, right-aligned.
+   Forced row layout because Woodmart's form rules can override flex. */
+body.woocommerce-account .cca-myaccount-section__toolbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+/* Filter / Sort pill controls. Theme buttons are aggressive — !important
+   keeps the pill shape against Woodmart/WooCommerce overrides. */
+body.woocommerce-account .cca-myaccount-section__toolbar button.cca-myaccount-control {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 14px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: max-content !important;
+    border: 1px solid var(--cca-ma-border) !important;
+    border-radius: 100px !important;
+    background: var(--cca-ma-white) !important;
+    font-family: var(--cca-ma-font-serif) !important;
+    font-size: 10px !important;
+    line-height: 14px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--cca-ma-ink) !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+body.woocommerce-account .cca-myaccount-section__toolbar button.cca-myaccount-control:hover {
+    background: var(--cca-ma-cream) !important;
+    border-color: var(--cca-ma-ink) !important;
+}
+
+body.woocommerce-account .cca-myaccount-section__toolbar button.cca-myaccount-control i {
+    color: #BD5A0A !important;
+    font-size: 11px !important;
+}
+
+/* ----------------------- Stat card grid ----------------------- */
+.cca-myaccount-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+.cca-myaccount-stat {
+    background: var(--cca-ma-cream-soft);
+    border: 1px solid var(--cca-ma-border);
+    border-radius: var(--cca-ma-radius);
+    padding: 18px 22px 20px;
+    min-height: 119px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.cca-myaccount-stat__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--cca-ma-font-label);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--cca-ma-ink);
+    font-weight: 600;
+}
+
+.cca-myaccount-stat__icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #BD5A0A;
+}
+
+.cca-myaccount-stat__icon i {
+    font-size: 16px;
+}
+
+.cca-myaccount-stat__value {
+    font-family: var(--cca-ma-font-display);
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--cca-ma-ink);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+}
+
+/* ----------------------- Section heading ----------------------- */
+.cca-myaccount-section {
+    margin-bottom: 40px;
+}
+
+.cca-myaccount-section__title {
+    font-family: var(--cca-ma-font-display);
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: capitalize;
+    margin: 0 0 18px;
+    color: var(--cca-ma-ink);
+    font-weight: 500;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cca-ma-border);
+}
+
+/* ----------------------- Data tables ----------------------- */
+.cca-myaccount-table-wrap {
+    background: var(--cca-ma-cream-soft);
+    border-radius: var(--cca-ma-radius);
+    padding: 0 18px;
+    overflow-x: auto;
+}
+
+.cca-myaccount-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--cca-ma-font-display);
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--cca-ma-ink);
+}
+
+body.woocommerce-account .cca-myaccount-table thead th {
+    text-align: center;
+    font-family: var(--cca-ma-font-label);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--cca-ma-ink);
+    font-weight: 600;
+    padding: 14px 10px;
+    border-bottom: 0;
+    background: transparent;
+    white-space: nowrap !important;
+    word-break: normal !important;
+}
+
+/* The Product column header sits to the left so the column reads
+   alongside its left-aligned content. */
+body.woocommerce-account .cca-myaccount-table thead th.cca-myaccount-th--product,
+body.woocommerce-account .cca-myaccount-table thead th:nth-child(2) {
+    text-align: left;
+    padding-left: 30px;
+}
+
+.cca-myaccount-table tbody td {
+    padding: 14px 10px;
+    vertical-align: middle;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cca-ma-ink);
+}
+
+/* The Product cell stays left-aligned and is not uppercased. */
+.cca-myaccount-table tbody td:has(.cca-myaccount-table__product) {
+    text-align: left;
+    text-transform: none;
+    padding: 10px 20px;
+}
+
+/* Alternating row backgrounds — flat stripes, no borders, no gaps. */
+.cca-myaccount-table tbody tr {
+    background: var(--cca-ma-cream-soft);
+}
+
+.cca-myaccount-table tbody tr:nth-child(even) {
+    background: var(--cca-ma-cream);
+}
+
+/* Product cell with thumbnail */
+.cca-myaccount-table__product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+    max-width: 320px;
+}
+
+.cca-myaccount-table__thumb {
+    width: 50px;
+    height: 50px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--cca-ma-cream);
+    flex-shrink: 0;
+}
+
+.cca-myaccount-table__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__name,
+body.woocommerce-account .cca-myaccount-table .cca-myaccount-table__name {
+    display: block;
+    font-family: var(--cca-ma-font-display);
+    font-size: 15px;
+    line-height: 21px;
+    color: var(--cca-ma-ink);
+    text-decoration: none;
+    font-weight: 500;
+    text-transform: none;
+    /* Single-line clamp with ellipsis — keeps row heights consistent
+       even when product names are long. */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    min-width: 0;
+}
+
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__name:hover,
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__name:focus {
+    color: var(--cca-ma-green);
+    text-decoration: none;
+}
+
+/* Order ID cell — Inter Medium 14px uppercase, links to the view-order
+   page. Scoped + !important to defeat Woodmart's default link color. */
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__orderid,
+body.woocommerce-account .cca-myaccount-table .cca-myaccount-table__orderid {
+    font-family: var(--cca-ma-font-display) !important;
+    font-size: 14px !important;
+    line-height: 17px !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    color: var(--cca-ma-ink) !important;
+    text-decoration: none !important;
+    background: transparent !important;
+}
+
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__orderid:hover,
+body.woocommerce-account .cca-myaccount-table a.cca-myaccount-table__orderid:focus {
+    color: var(--cca-ma-green) !important;
+    text-decoration: none !important;
+}
+
+/* Status pills */
+.cca-myaccount-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 14px;
+    border-radius: 100px;
+    font-family: var(--cca-ma-font-serif);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(14.4px);
+    -webkit-backdrop-filter: blur(14.4px);
+}
+
+.cca-myaccount-pill--rust {
+    background: var(--cca-ma-pill-rust-bg);
+    color: var(--cca-ma-rust);
+}
+
+.cca-myaccount-pill--green {
+    background: var(--cca-ma-pill-green-bg);
+    color: var(--cca-ma-green-soft);
+}
+
+.cca-myaccount-pill--wine {
+    background: var(--cca-ma-pill-wine-bg);
+    color: var(--cca-ma-wine);
+}
+
+/* Action dropdown — Woodmart's default button styles are aggressive,
+   so the rule is scoped + !important to keep the pill shape. */
+body.woocommerce-account .cca-myaccount-table button.cca-myaccount-action {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 14px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: auto !important;
+    max-width: max-content !important;
+    border: 1px solid var(--cca-ma-border) !important;
+    border-radius: 100px !important;
+    background: var(--cca-ma-white) !important;
+    font-family: var(--cca-ma-font-serif) !important;
+    font-size: 10px !important;
+    line-height: 14px !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--cca-ma-ink) !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+body.woocommerce-account .cca-myaccount-table button.cca-myaccount-action:hover {
+    background: var(--cca-ma-cream) !important;
+    border-color: var(--cca-ma-ink) !important;
+}
+
+.cca-myaccount-action__caret {
+    font-size: 9px;
+    line-height: 1;
+}
+
+/* Time-remaining pill — Figma-spec translucent overlay with backdrop blur. */
+.cca-myaccount-time {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%), rgba(255, 253, 252, 0.10);
+    backdrop-filter: blur(14.4px);
+    -webkit-backdrop-filter: blur(14.4px);
+    font-family: var(--cca-ma-font-serif);
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--cca-ma-ink);
+    white-space: nowrap;
+}
+
+/* Empty-state row inside a data table. */
+.cca-myaccount-table__empty {
+    text-align: center;
+    padding: 28px 8px !important;
+    font-family: var(--cca-ma-font-label);
+    color: var(--cca-ma-muted);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Customer cell with little avatar dot */
+.cca-myaccount-table__customer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-myaccount-table__customer-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c0a78f 0%, #a06f3a 100%);
+    color: var(--cca-ma-white);
+    font-family: var(--cca-ma-font-display);
+    font-size: 9px;
+    line-height: 1;
+    font-weight: 600;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* Product cell meta — vertically stacks the brand tag above the name. */
+.cca-myaccount-table__product-meta {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+/* Small brand/SKU tag rendered above the product name. */
+.cca-myaccount-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    min-height: 11px;
+    border-radius: 100px;
+    background: rgba(152, 132, 121, 0.28);
+    font-family: var(--cca-ma-font-serif);
+    font-size: 7px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cca-ma-ink);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   Items Sold — page-specific UI
+   ============================================================ */
+
+/* Top-right CTA in the page header (e.g. "Add Product"). */
+body.woocommerce-account a.cca-myaccount-cta--dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 25px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--cca-ma-ink) !important;
+    color: var(--cca-ma-cream) !important;
+    font-family: var(--cca-ma-font-label) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+body.woocommerce-account a.cca-myaccount-cta--dark:hover,
+body.woocommerce-account a.cca-myaccount-cta--dark:focus {
+    background: var(--cca-ma-green) !important;
+    color: var(--cca-ma-cream) !important;
+    text-decoration: none !important;
+}
+
+/* Search bar + filter/sort row that sits below the page title. */
+.cca-myaccount-toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.cca-myaccount-search {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 35px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: rgba(252, 250, 249, 0.65);
+    color: var(--cca-ma-ink);
+}
+
+.cca-myaccount-search__icon {
+    font-size: 11px;
+    color: var(--cca-ma-ink);
+    flex-shrink: 0;
+}
+
+body.woocommerce-account input.cca-myaccount-search__input {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-family: var(--cca-ma-font-label) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.04em !important;
+    text-transform: uppercase !important;
+    color: var(--cca-ma-ink) !important;
+    font-weight: 600 !important;
+    line-height: 35px !important;
+    min-height: 0 !important;
+}
+
+body.woocommerce-account input.cca-myaccount-search__input::placeholder {
+    color: var(--cca-ma-ink);
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+body.woocommerce-account input.cca-myaccount-search__input:focus {
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Keep filter/sort pills snug against the search input on this row. */
+.cca-myaccount-toolbar-row .cca-myaccount-section__toolbar {
+    margin-bottom: 0 !important;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Tablet & smaller — collapse to a single column.
+   Below 1025px we keep the WooCommerce default stacking.
+   ============================================================ */
+@media (max-width: 1024px) {
+    .cca-myaccount-sidebar {
+        min-height: 0;
+        padding: 30px 20px;
+        margin-bottom: 30px;
+    }
+
+    .cca-myaccount-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cca-myaccount-dashboard__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .cca-myaccount-stats {
+        grid-template-columns: 1fr;
+    }
+}

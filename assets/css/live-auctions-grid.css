@@ -1,0 +1,699 @@
+/**
+ * Live Auctions Grid Styles
+ *
+ * Styles for the auction grid layout with toolbar
+ * Tiles use the same design as auction-carousel.css
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   GRID WRAPPER WITH SIDEBAR
+   ============================================ */
+
+.cca-grid-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.cca-grid-wrapper.cca-grid-with-sidebar {
+    display: flex;
+    gap: 30px;
+    overflow: visible;
+}
+
+.cca-grid-sidebar {
+    flex: 0 0 20%;
+    max-width: 20%;
+    min-width: 180px;
+}
+
+.cca-grid-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Filter Section */
+.cca-filter-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cca-filter-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+/* Sidebar Title */
+.cca-grid-sidebar .cca-sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 0.5px;
+    margin: 0 0 15px 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+/* Brand filter styles are in shared brand-filter.css */
+
+/* Clear Filters */
+.cca-grid-sidebar .cca-clear-filters {
+    display: block;
+    margin-bottom: 20px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #782112;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #782112;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+.cca-grid-sidebar .cca-clear-filters:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+/* Filter List (generic - used by brands, ring gauge, length) */
+.cca-grid-sidebar .cca-filter-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.cca-grid-sidebar .cca-filter-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-grid-sidebar .cca-filter-item:last-child {
+    border-bottom: none;
+}
+
+.cca-grid-sidebar .cca-filter-item.hidden {
+    display: none;
+}
+
+.cca-grid-sidebar .cca-filter-item::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Filter Label */
+.cca-grid-sidebar .cca-filter-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    margin: 0;
+}
+
+.cca-grid-sidebar .cca-filter-label:hover {
+    color: #782112;
+}
+
+.cca-grid-sidebar .cca-filter-checkbox {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
+    cursor: pointer;
+    accent-color: #782112;
+    flex-shrink: 0;
+}
+
+/* Filter Name & Count */
+.cca-grid-sidebar .cca-filter-name {
+    flex: 1;
+    color: #333333;
+}
+
+.cca-grid-sidebar .cca-filter-label:hover .cca-filter-name {
+    color: #782112;
+}
+
+.cca-grid-sidebar .cca-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 12px;
+    color: #666666;
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* Active filter state */
+.cca-grid-sidebar .cca-filter-item.active .cca-filter-label {
+    color: #782112;
+}
+
+.cca-grid-sidebar .cca-filter-item.active .cca-filter-name {
+    color: #782112;
+    font-weight: 600;
+}
+
+.cca-grid-sidebar .cca-filter-item.active .cca-filter-count {
+    background-color: #782112;
+    color: #ffffff;
+    border-color: #782112;
+}
+
+/* ============================================
+   TOOLBAR
+   ============================================ */
+
+.cca-grid-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.cca-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cca-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Per Page Selector */
+.cca-per-page-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+}
+
+.cca-per-page-options {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.cca-per-page-option {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666666;
+    text-decoration: none;
+    padding: 2px 6px;
+    transition: color 0.2s ease;
+}
+
+.cca-per-page-option:hover {
+    color: #782112;
+}
+
+.cca-per-page-option.active {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.cca-per-page-separator {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+/* View Switcher */
+.cca-view-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 20px;
+    padding-left: 20px;
+    border-left: 1px solid #e0e0e0;
+}
+
+.cca-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    cursor: pointer;
+    color: #999999;
+    transition: all 0.2s ease;
+}
+
+.cca-view-btn:hover {
+    color: #782112;
+    border-color: #782112;
+}
+
+.cca-view-btn.active {
+    color: #782112;
+    border-color: #782112;
+    background: rgba(120, 33, 18, 0.05);
+}
+
+.cca-view-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Sorting Dropdown */
+.cca-sorting {
+    position: relative;
+}
+
+.cca-sorting-select {
+    padding: 10px 40px 10px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 180px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cca-sorting-select:hover {
+    border-color: #782112;
+}
+
+.cca-sorting-select:focus {
+    outline: none;
+    border-color: #782112;
+    box-shadow: 0 0 0 2px rgba(120, 33, 18, 0.1);
+}
+
+/* ============================================
+   GRID LAYOUT
+   ============================================ */
+
+.cca-grid {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 40px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.cca-grid.cca-grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.cca-grid.cca-grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.cca-grid.cca-grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cca-grid-tile {
+    display: flex;
+    min-width: 0;
+}
+
+/* ============================================
+   VIEW MODES
+   ============================================ */
+
+/* Grid View (4 columns - default) */
+.cca-grid.cca-view-mode-grid {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Ultra-wide screens (1800px+) - 5 columns */
+@media screen and (min-width: 1800px) {
+    .cca-grid.cca-view-mode-grid,
+    .cca-grid.cca-grid-cols-4 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* Timer-actions container in grid view - no special styling needed */
+.cca-carousel-timer-actions {
+    display: contents;
+}
+
+/* List View */
+.cca-grid.cca-view-mode-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.cca-grid.cca-view-mode-list .cca-grid-tile {
+    width: 100%;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-card {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-image {
+    flex: 0 0 200px;
+    width: 200px;
+    aspect-ratio: 1 / 1;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-content {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px 30px;
+    text-align: left;
+    gap: 30px;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-title-section {
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-title {
+    font-size: 16px;
+    margin: 0;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-details {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-seller {
+    margin-bottom: 0;
+    min-width: 120px;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-stats {
+    margin-bottom: 0;
+    padding: 0;
+    min-width: 180px;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-stat-value {
+    font-size: 18px;
+}
+
+/* Stack timer and buttons vertically in list view */
+.cca-grid.cca-view-mode-list .cca-carousel-timer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-timer {
+    margin-bottom: 0;
+    padding: 8px 12px;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-actions {
+    flex-direction: row;
+    gap: 10px;
+    margin-top: 0;
+}
+
+.cca-grid.cca-view-mode-list .cca-carousel-btn {
+    padding: 10px 20px;
+    flex: 1;
+}
+
+/* ============================================
+   LOAD MORE BUTTON
+   ============================================ */
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn {
+    padding: 15px 50px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 2px solid #782112;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   NO AUCTIONS MESSAGE
+   ============================================ */
+
+.cca-grid-wrapper .cca-no-auctions {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f9f9;
+    border-radius: 0;
+}
+
+.cca-grid-wrapper .cca-no-auctions p {
+    margin: 0;
+    font-size: 18px;
+    color: #666666;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* With sidebar - keep 4 columns */
+.cca-grid-with-sidebar .cca-grid.cca-view-mode-grid,
+.cca-grid-with-sidebar .cca-grid.cca-grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* List view must override column count regardless of sidebar or cols class */
+.cca-grid-with-sidebar .cca-grid.cca-view-mode-list,
+.cca-grid.cca-grid-cols-4.cca-view-mode-list,
+.cca-grid.cca-grid-cols-3.cca-view-mode-list,
+.cca-grid.cca-grid-cols-2.cca-view-mode-list {
+    grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 1800px) {
+    .cca-grid-with-sidebar .cca-grid.cca-view-mode-grid,
+    .cca-grid-with-sidebar .cca-grid.cca-grid-cols-4 {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .cca-grid.cca-view-mode-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .cca-grid.cca-grid-cols-4,
+    .cca-grid.cca-view-mode-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cca-grid-with-sidebar .cca-grid.cca-view-mode-grid,
+    .cca-grid-with-sidebar .cca-grid.cca-grid-cols-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cca-grid.cca-view-mode-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 991px) {
+    .cca-grid-wrapper.cca-grid-with-sidebar {
+        flex-direction: column;
+    }
+
+    .cca-grid-sidebar {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .cca-grid-sidebar .cca-filter-list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    .cca-grid.cca-grid-cols-4,
+    .cca-grid.cca-grid-cols-3,
+    .cca-grid.cca-view-mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cca-grid.cca-view-mode-list {
+        grid-template-columns: 1fr;
+    }
+
+    .cca-grid-toolbar {
+        justify-content: center;
+    }
+
+    /* List view tablet adjustments */
+    .cca-grid.cca-view-mode-list .cca-carousel-content {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-details {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-image {
+        flex: 0 0 150px;
+        width: 150px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .cca-grid-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .cca-toolbar-left,
+    .cca-toolbar-right {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cca-view-switcher {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #e0e0e0;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .cca-sorting-select {
+        width: 100%;
+        min-width: auto;
+    }
+
+    /* List view stacks vertically on mobile */
+    .cca-grid.cca-view-mode-list .cca-carousel-card {
+        flex-direction: column;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-image {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-details {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cca-grid.cca-view-mode-list .cca-carousel-seller,
+    .cca-grid.cca-view-mode-list .cca-carousel-stats,
+    .cca-grid.cca-view-mode-list .cca-carousel-timer-actions,
+    .cca-grid.cca-view-mode-list .cca-carousel-timer,
+    .cca-grid.cca-view-mode-list .cca-carousel-actions {
+        min-width: auto;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .cca-grid.cca-grid-cols-4,
+    .cca-grid.cca-grid-cols-3,
+    .cca-grid.cca-grid-cols-2,
+    .cca-grid.cca-view-mode-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cca-grid-wrapper ~ .cca-load-more-wrapper .cca-load-more-btn {
+        padding: 12px 40px;
+        font-size: 13px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-sorting-select:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+.cca-carousel-title a:focus {
+    outline: none;
+}

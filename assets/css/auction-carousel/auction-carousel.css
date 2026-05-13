@@ -1,0 +1,662 @@
+/**
+ * Auction Carousel Tiles CSS — Redesign v2.2
+ *
+ * @package Custom_Cigar_Auction
+ * @version 2.2.0
+ */
+
+/* ============================================
+   GRID LAYOUT
+   ============================================ */
+
+.cca-auction-grid-wrapper {
+    position: relative;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 50px;
+    box-sizing: border-box;
+    background: transparent !important;
+}
+
+.cca-auction-grid {
+    background: transparent !important;
+}
+
+.cca-auction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.cca-auction-grid-tile {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+}
+
+.cca-auction-grid-tile .cca-carousel-card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================
+   TILE CARD — Polaroid style
+   ============================================ */
+
+.cca-carousel-card {
+    background: transparent;
+    overflow: hidden;
+    padding: 12px;
+    transition: background-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.cca-carousel-card:hover {
+    background-color: #ffffff;
+}
+
+/* ============================================
+   IMAGE SECTION
+   ============================================ */
+
+.cca-carousel-image {
+    position: relative;
+    overflow: hidden;
+    background: #e8e5e0;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.cca-carousel-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.cca-carousel-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.cca-carousel-card:hover .cca-carousel-image img {
+    transform: scale(1.03);
+}
+
+/* ---- Image Overlay Badges ---- */
+
+.cca-carousel-badge-row {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.cca-carousel-timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, rgba(255, 253, 252, 0.10), rgba(0, 0, 0, 0.55));
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 6px 12px;
+    border-radius: 100px;
+    pointer-events: auto;
+}
+
+.cca-carousel-clock {
+    width: 12px;
+    height: 12px;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+
+.cca-carousel-timer .cca-time-remaining {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+}
+
+.cca-carousel-live-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #4a704d, #7da075);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 6px 14px;
+    border-radius: 100px;
+    line-height: 1;
+}
+
+/* ============================================
+   CONTENT SECTION
+   ============================================ */
+
+.cca-carousel-content {
+    padding: 18px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+    min-width: 0;
+}
+
+/* ============================================
+   TITLE
+   ============================================ */
+
+.cca-carousel-title-section {
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.cca-carousel-title {
+    margin: 0;
+    padding: 0;
+    /* Title spec — shared by auction carousel and auction archive tiles.
+       Fallback "Gros Venture" kept in the stack in case the @font-face
+       declaration is registered under the older spelling. */
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.20em;
+    text-align: center;
+    width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.cca-carousel-title a {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-carousel-title a:hover {
+    color: #000000;
+}
+
+/* ============================================
+   STATS ROW — 3 columns
+   ============================================ */
+
+.cca-carousel-stats {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 18px;
+    border-top: 1px solid rgba(11, 74, 45, 0.35);
+    padding-top: 20px;
+}
+
+.cca-carousel-stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+    min-width: 0;
+}
+
+.cca-carousel-stat-divider {
+    display: none;
+}
+
+.cca-carousel-stat-label {
+    /* Stat label spec (e.g. "Current Bid", "No. of Bids", "Location").
+       Fallback "Gros Venture" kept in case @font-face uses the older spelling. */
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 17px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #000000;
+    white-space: nowrap;
+    margin-bottom: 6px;
+}
+
+.cca-carousel-stat-value {
+    /* Stat value spec (dollar amount, bid count, location text). */
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1; /* 100% */
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #1a1a1a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.cca-carousel-stat-value .woocommerce-Price-amount {
+    font-size: inherit;
+    font-weight: 300;
+    color: #000000;
+}
+
+.cca-carousel-stat-value .woocommerce-Price-currencySymbol {
+    font-size: 0.75em;
+    color: #000000;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.cca-carousel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: auto;
+}
+
+.cca-carousel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 16px;
+    text-align: center;
+    text-decoration: none;
+    /* !important to beat theme button styles (Woodmart registers its own
+       font-family + weight on a.button with high specificity). */
+    font-family: 'Gros Ventre', 'Gros Venture', sans-serif !important;
+    font-size: 12px;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.20em !important;
+    line-height: 1 !important; /* 100% */
+    transition: all 0.2s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+    border: none;
+}
+
+.cca-carousel-btn-bid {
+    background-color: #094a2d;
+    color: #ffffff;
+}
+
+.cca-carousel-btn-bid:hover {
+    background-color: #063a22;
+    color: #ffffff;
+}
+
+.cca-carousel-btn-buy {
+    background-color: #094a2d;
+    color: #ffffff;
+}
+
+.cca-carousel-btn-buy:hover {
+    background-color: #063a22;
+    color: #ffffff;
+}
+
+/* Quick View button */
+.cca-carousel-btn-quickview {
+    background-color: transparent;
+    color: #000000;
+    font-size: 11px;
+    font-weight: 400 !important;
+    padding: 12px 16px;
+    padding-bottom: 16px;
+    margin-bottom: 4px;
+    letter-spacing: 0.20em !important;
+    line-height: 1 !important;
+    border-bottom: 1px solid rgba(11, 74, 45, 0.35);
+}
+
+.cca-carousel-btn-quickview:hover {
+    color: #094a2d;
+}
+
+/* View button (no purchase permission) */
+.cca-carousel-btn-view {
+    background-color: transparent;
+    color: #094a2d;
+    border: 2px solid #094a2d;
+}
+
+.cca-carousel-btn-view:hover {
+    background-color: #094a2d;
+    color: #ffffff;
+}
+
+/* Loading/Added state */
+.cca-carousel-btn.loading,
+.cca-carousel-btn.added {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* ============================================
+   RESPONSIVE — Grid columns
+   ============================================ */
+
+@media screen and (min-width: 1800px) {
+    .cca-auction-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1799px) {
+    .cca-auction-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Homepage carousel: show 6 tiles on desktop (3×2), 8 on wide monitors (4×2).
+   The shortcode always emits 8 tiles; hide the last two below the 4-col breakpoint.
+   .cca-no-tile-cap opts out (archive + other grids that render every tile). */
+.cca-auction-grid:not(.cca-no-tile-cap) > .cca-auction-grid-tile:nth-child(n+7) {
+    display: none;
+}
+
+@media screen and (min-width: 1800px) {
+    .cca-auction-grid:not(.cca-no-tile-cap) > .cca-auction-grid-tile:nth-child(n+7) {
+        display: flex;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .cca-auction-grid-wrapper {
+        padding: 0 30px;
+    }
+
+    .cca-auction-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+}
+
+@media screen and (min-width: 576px) and (max-width: 767px) {
+    .cca-auction-grid-wrapper {
+        padding: 0 20px;
+    }
+
+    .cca-auction-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .cca-auction-grid-wrapper {
+        padding: 0 15px;
+    }
+
+    .cca-auction-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — Content scaling
+   ============================================ */
+
+@media screen and (max-width: 991px) {
+    .cca-carousel-content {
+        padding: 14px 8px 8px;
+    }
+
+    .cca-carousel-title {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .cca-carousel-btn {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .cca-carousel-title {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .cca-carousel-btn {
+        padding: 12px 16px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Use :focus-visible so the green outline only shows for keyboard navigation,
+   not on mouse clicks (which felt like a stuck "highlight" on the tile). */
+.cca-carousel-btn:focus-visible,
+.cca-carousel-title a:focus-visible {
+    outline: 2px solid #094a2d;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   MOBILE — Auction Carousel (matches Figma 1:7651)
+   Mobile-only: converts the homepage carousel from a stacked column into a
+   horizontal swipe track with a single tile in view + peek of next/prev.
+   Scoped to `.cca-auction-grid:not(.cca-no-tile-cap)` so the archive page
+   (which opts out via `.cca-no-tile-cap`) keeps its existing 1-column stack.
+   ============================================ */
+
+@media screen and (max-width: 767px) {
+    /* Drop the wrapper padding so the swipe track can run edge-to-edge.
+       Archive pages keep their outer .cca-archive padding, so this only
+       affects the carousel layout in practice. */
+    .cca-auction-grid-wrapper {
+        padding: 0;
+    }
+
+    /* Horizontal scroll track with snap. The peek of the next/prev tile comes
+       from the asymmetric scroll-padding + tile margin. */
+    .cca-auction-grid:not(.cca-no-tile-cap) {
+        display: flex;
+        grid-template-columns: none;
+        gap: 14px;
+        overflow-x: auto;
+        overflow-y: visible;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scroll-padding-inline: 30px;
+        padding: 8px 30px 24px;
+        margin: 0;
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap)::-webkit-scrollbar {
+        display: none; /* Safari + Chrome */
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) > .cca-auction-grid-tile {
+        flex: 0 0 280px;
+        width: 280px;
+        height: auto;
+        scroll-snap-align: center;
+    }
+
+    /* Card chrome — 10px padding, 14px gap between image and content (Figma). */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-card {
+        padding: 10px;
+        gap: 14px;
+        background: #fffdfc;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-card:hover {
+        background: #fffdfc; /* no hover flash on touch */
+    }
+
+    /* Image: 260×200 (4:3-ish landscape). */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-image {
+        aspect-ratio: 260 / 200;
+        background: #ece6db;
+    }
+
+    /* Time + Live pills — smaller on mobile (Figma uses ~7px text). */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-badge-row {
+        top: 11px;
+        left: 11px;
+        right: 11px;
+        gap: 4px;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-timer {
+        height: 21px;
+        padding: 0 8px;
+        gap: 3px;
+        background: linear-gradient(
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.05)
+        ), linear-gradient(
+            rgba(255, 253, 252, 0.1),
+            rgba(255, 253, 252, 0.1)
+        );
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-timer .cca-time-remaining,
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-live-badge {
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: #fffdfc;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-clock {
+        width: 9px;
+        height: 9px;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-live-badge {
+        height: 21px;
+        padding: 0 8px;
+        background: rgba(28, 215, 128, 0.3);
+        border: 0.347px solid rgba(46, 142, 97, 0.35);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    /* Content section padding adjusted for mobile spec. */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-content {
+        padding: 0;
+        gap: 0;
+    }
+
+    /* Title — Gros Ventre Light 12px tracking 0.2em line-height 16px. */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-title-section {
+        margin: 0 0 10px;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-title {
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-size: 12px;
+        font-weight: 300;
+        line-height: 16px;
+        letter-spacing: 0.2em;
+    }
+
+    /* Stats row — 8px Roboto Condensed labels + 12px Gros Ventre values. */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-stats {
+        margin: 6px 0 14px;
+        padding-top: 14px;
+        border-top: 0.5px solid rgba(11, 74, 45, 0.25);
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-stat {
+        padding: 0 4px;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-stat-label {
+        font-family: 'Roboto Condensed', 'Gros Ventre', sans-serif;
+        font-size: 8px;
+        font-weight: 600;
+        line-height: 17px;
+        letter-spacing: 0.04em;
+        margin-bottom: 3px;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-stat-value,
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-stat-value .woocommerce-Price-amount {
+        font-family: 'Gros Ventre', 'Gros Venture', sans-serif;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 0.2em;
+        line-height: 1;
+    }
+
+    /* BID NOW + QUICK VIEW — 30px tall, 9px Gros Ventre Regular tracking 0.2em. */
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-actions {
+        gap: 0;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-btn {
+        height: 30px;
+        padding: 10px;
+        font-size: 9px !important;
+        letter-spacing: 0.2em !important;
+        line-height: 1 !important;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-btn-bid,
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-btn-buy {
+        background-color: #094a2d;
+        color: #fffdfc;
+    }
+
+    .cca-auction-grid:not(.cca-no-tile-cap) .cca-carousel-btn-quickview {
+        height: 30px;
+        padding: 10px;
+        margin-bottom: 0;
+        font-size: 9px;
+        border-bottom: 1px solid rgba(178, 173, 170, 0.35);
+    }
+}
+
+/* ============================================
+   NO AUCTIONS MESSAGE
+   ============================================ */
+
+.cca-no-auctions {
+    text-align: center;
+    padding: 40px 20px;
+    color: #666666;
+    font-size: 16px;
+}

@@ -1,0 +1,296 @@
+/**
+ * Related Accessories Carousel Styles
+ *
+ * Uses same tile design as accessories grid
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   WRAPPER
+   ============================================ */
+
+.cca-related-accessories-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 40px 0;
+    padding: 0;
+}
+
+.cca-related-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 25px 0;
+    padding: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   CAROUSEL CONTAINER
+   ============================================ */
+
+.cca-related-carousel {
+    position: relative;
+    width: 100%;
+    padding: 0 50px;
+    box-sizing: border-box;
+}
+
+.cca-related-swiper {
+    overflow: hidden !important;
+    width: 100%;
+}
+
+.cca-related-swiper .swiper-wrapper {
+    display: flex;
+}
+
+/* Ensure no partial slides are visible */
+.cca-related-swiper .swiper-slide {
+    flex-shrink: 0;
+}
+
+.cca-related-tile {
+    height: auto;
+}
+
+/* ============================================
+   PRODUCT TILE (Same as accessories grid)
+   ============================================ */
+
+.cca-related-tile .cca-accessory-tile {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    height: 100%;
+}
+
+.cca-related-tile .cca-accessory-image {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.cca-related-tile .cca-accessory-image a {
+    display: block;
+}
+
+.cca-related-tile .cca-accessory-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.cca-related-tile .cca-accessory-tile:hover .cca-accessory-image img {
+    transform: scale(1.05);
+}
+
+.cca-related-tile .cca-accessory-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.cca-related-tile .cca-accessory-title {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 5px 0;
+}
+
+.cca-related-tile .cca-accessory-title a {
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-related-tile .cca-accessory-title a:hover {
+    color: #782112;
+}
+
+.cca-related-tile .cca-accessory-brand {
+    font-size: 14px;
+    color: #888888;
+    margin: 0 0 8px 0;
+}
+
+.cca-related-tile .cca-accessory-price {
+    font-size: 18px;
+    font-weight: 400;
+    color: #782112;
+    margin: 0 0 15px 0;
+}
+
+.cca-related-tile .cca-accessory-price .woocommerce-Price-amount {
+    color: #782112;
+}
+
+/* Add to Cart Button */
+.cca-related-tile .cca-accessory-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #782112;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: auto;
+}
+
+.cca-related-tile .cca-accessory-btn:hover {
+    background-color: #5a1a0d;
+    color: #ffffff;
+}
+
+.cca-related-tile .cca-accessory-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cca-related-tile .cca-accessory-btn.added {
+    background-color: #28a745;
+}
+
+/* ============================================
+   NAVIGATION ARROWS
+   ============================================ */
+
+.cca-related-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s ease;
+    color: #333333;
+}
+
+.cca-related-nav:hover {
+    background-color: #782112;
+    border-color: #782112;
+    color: #ffffff;
+}
+
+.cca-related-nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+.cca-related-prev {
+    left: 0;
+}
+
+.cca-related-next {
+    right: 0;
+}
+
+.cca-related-nav.swiper-button-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.cca-related-nav.swiper-button-disabled:hover {
+    background-color: #ffffff;
+    border-color: #e0e0e0;
+    color: #333333;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media screen and (max-width: 1200px) {
+}
+
+@media screen and (max-width: 991px) {
+    .cca-related-accessories-wrapper {
+        margin: 30px 0;
+    }
+
+    .cca-related-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .cca-related-nav {
+        width: 35px;
+        height: 35px;
+    }
+
+    .cca-related-nav svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .cca-related-title {
+        font-size: 18px;
+    }
+
+    .cca-related-nav {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cca-related-nav svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .cca-related-tile .cca-accessory-title {
+        font-size: 14px;
+    }
+
+    .cca-related-tile .cca-accessory-price {
+        font-size: 16px;
+    }
+
+    .cca-related-tile .cca-accessory-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cca-related-nav {
+        width: 28px;
+        height: 28px;
+    }
+
+    .cca-related-nav svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-related-tile .cca-accessory-title a:focus,
+.cca-related-tile .cca-accessory-btn:focus,
+.cca-related-nav:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}

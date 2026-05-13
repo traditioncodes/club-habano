@@ -1,0 +1,788 @@
+/**
+ * Custom Cigar Auction - Accessories Form Styles (Multi-Step)
+ *
+ * @package Custom_Cigar_Auction
+ * @version 2.0.0
+ */
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.cca-accessory-form .cca-progress-bar {
+    margin-bottom: 40px;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.cca-accessory-form .cca-progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: min-content;
+    gap: 0;
+}
+
+.cca-accessory-form .cca-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+    flex-shrink: 0;
+}
+
+.cca-accessory-form .cca-step.active,
+.cca-accessory-form .cca-step.completed {
+    opacity: 1;
+}
+
+.cca-accessory-form .cca-step-number {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ccc;
+    background: #fff;
+    color: #999;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.cca-accessory-form .cca-step.active .cca-step-number,
+.cca-accessory-form .cca-step.completed .cca-step-number {
+    border-color: #782112;
+    background: #782112;
+    color: #fff;
+}
+
+.cca-accessory-form .cca-step-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #999;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.cca-accessory-form .cca-step.active .cca-step-label {
+    color: #333;
+    font-weight: 600;
+}
+
+.cca-accessory-form .cca-step.completed .cca-step-label {
+    color: #333;
+}
+
+.cca-accessory-form .cca-step-line {
+    flex: 1 1 30px;
+    max-width: 60px;
+    min-width: 16px;
+    height: 2px;
+    background: #ddd;
+    margin: 0 12px;
+    transition: background 0.3s ease;
+}
+
+.cca-accessory-form .cca-step-line.completed {
+    background: #782112;
+}
+
+/* ============================================
+   MULTI-STEP FORM PANELS
+   ============================================ */
+.cca-accessory-form .cca-form-step {
+    display: none;
+}
+
+.cca-accessory-form .cca-form-step.active {
+    display: block;
+}
+
+.cca-accessory-form .cca-step-content {
+    padding: 10px 0 30px;
+}
+
+/* ============================================
+   FIELD ROWS
+   ============================================ */
+.cca-accessory-form .cca-field-row {
+    display: flex;
+    align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-accessory-form .cca-field-row:first-child {
+    padding-top: 16px;
+}
+
+.cca-accessory-form .cca-field-row:last-child {
+    border-bottom: none;
+}
+
+.cca-accessory-form .cca-field-label {
+    flex: 0 0 40%;
+    font-size: 15px;
+    font-weight: 500;
+    color: #333;
+    padding-right: 20px;
+}
+
+.cca-accessory-form .cca-field-label .required {
+    color: #e74c3c;
+    margin-left: 3px;
+}
+
+.cca-accessory-form .cca-field-input {
+    flex: 1;
+}
+
+/* Inputs */
+.cca-accessory-form .cca-input {
+    width: 100%;
+    padding: 7px 14px;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    transition: border-color 0.2s ease;
+}
+
+.cca-accessory-form .cca-input:focus {
+    outline: none;
+    border-color: #782112;
+}
+
+.cca-accessory-form .cca-input::placeholder {
+    color: #aaa;
+}
+
+.cca-accessory-form .cca-textarea {
+    font-family: inherit;
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Price input with currency */
+.cca-accessory-form .cca-price-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.cca-accessory-form .cca-price-input-wrap .cca-input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    flex: 1;
+}
+
+.cca-accessory-form .cca-price-currency {
+    padding: 8px 14px;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: none;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ============================================
+   RADIO BUTTONS
+   ============================================ */
+.cca-accessory-form .cca-radio-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.cca-accessory-form .cca-radio-group-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.cca-accessory-form .cca-radio-label {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: normal;
+    font-size: 14px;
+    color: #333;
+}
+
+.cca-accessory-form .cca-radio-label input[type="radio"] {
+    display: none;
+}
+
+.cca-accessory-form .cca-radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+}
+
+.cca-accessory-form .cca-radio-label input[type="radio"]:checked + .cca-radio-custom {
+    border-color: #782112;
+}
+
+.cca-accessory-form .cca-radio-label input[type="radio"]:checked + .cca-radio-custom::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #782112;
+}
+
+.cca-accessory-form .cca-radio-text {
+    user-select: none;
+}
+
+/* ============================================
+   DELIVERY PREFERENCE PICKERS
+   ============================================ */
+.cca-accessory-form .cca-delivery-country-picker {
+    margin-left: 28px;
+    padding: 14px 0 0;
+    width: calc(100% - 28px);
+}
+
+.cca-accessory-form .cca-picker-hint {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 8px;
+}
+
+/* Multi-select Dropdown */
+.cca-accessory-form .cca-multiselect {
+    position: relative;
+}
+
+.cca-accessory-form .cca-multiselect-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    cursor: text;
+    transition: border-color 0.2s ease;
+}
+
+.cca-accessory-form .cca-multiselect-tags:focus-within {
+    border-color: #782112;
+}
+
+.cca-accessory-form .cca-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: #f0e8e5;
+    color: #782112;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.cca-accessory-form .cca-tag-remove {
+    background: none;
+    border: none;
+    color: #782112;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0 0 0 2px;
+    opacity: 0.6;
+}
+
+.cca-accessory-form .cca-tag-remove:hover {
+    opacity: 1;
+}
+
+.cca-accessory-form .cca-multiselect-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    min-width: 120px;
+    font-size: 14px;
+    padding: 4px 0;
+    background: transparent;
+}
+
+.cca-accessory-form .cca-multiselect-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.cca-accessory-form .cca-multiselect.cca-open .cca-multiselect-dropdown {
+    display: block;
+}
+
+.cca-accessory-form .cca-multiselect.cca-open .cca-multiselect-tags {
+    border-radius: 4px 4px 0 0;
+    border-color: #782112;
+}
+
+.cca-accessory-form .cca-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin: 0;
+    font-weight: normal;
+    font-size: 14px;
+    color: #333;
+    transition: background 0.15s ease;
+}
+
+.cca-accessory-form .cca-dropdown-item:hover {
+    background: #f8f5f4;
+}
+
+.cca-accessory-form .cca-dropdown-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #782112;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.cca-accessory-form .cca-dropdown-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* ============================================
+   IMAGE INSTRUCTIONS (Step 2)
+   ============================================ */
+.cca-accessory-form .cca-image-instructions {
+    background: #faf6f3;
+    border: 1px solid #e8ddd6;
+    border-left: 4px solid #782112;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+
+.cca-accessory-form .cca-image-instructions-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: #782112;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-accessory-form .cca-image-instructions-header i {
+    font-size: 15px;
+}
+
+.cca-accessory-form .cca-image-instructions-intro {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+
+.cca-accessory-form .cca-image-instructions-columns {
+    display: flex;
+    gap: 32px;
+}
+
+.cca-accessory-form .cca-image-instructions-col {
+    flex: 1;
+}
+
+.cca-accessory-form .cca-image-instructions-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cca-accessory-form .cca-image-instructions-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cca-accessory-form .cca-image-instructions-col ul li {
+    font-size: 13px;
+    color: #444;
+    padding: 3px 0 3px 18px !important;
+    position: relative;
+    line-height: 1.4;
+}
+
+.cca-accessory-form .cca-image-instructions-col ul li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #782112;
+    position: absolute;
+    left: 0;
+    top: 5px;
+}
+
+.cca-accessory-form .cca-image-instructions-note {
+    font-size: 12px;
+    color: #777;
+    font-style: italic;
+    margin: 10px 0 0;
+}
+
+@media (max-width: 600px) {
+    .cca-accessory-form .cca-image-instructions-columns {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .cca-accessory-form .cca-image-instructions {
+        padding: 16px 18px;
+    }
+}
+
+/* ============================================
+   UPLOAD SECTIONS (Step 2)
+   ============================================ */
+.cca-accessory-form .cca-upload-section {
+    margin-bottom: 30px;
+}
+
+.cca-accessory-form .cca-upload-heading {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cca-accessory-form .cca-upload-info {
+    color: #999;
+    font-size: 14px;
+    cursor: help;
+}
+
+.cca-accessory-form .cca-upload-box {
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+    background: #fafafa;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.cca-accessory-form .cca-upload-box:hover {
+    border-color: #bbb;
+    background: #f5f5f5;
+}
+
+.cca-accessory-form .cca-upload-link {
+    color: #666;
+    font-size: 14px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    cursor: pointer;
+}
+
+.cca-accessory-form .cca-upload-link:hover {
+    color: #782112;
+}
+
+/* Dokan image upload compatibility */
+.cca-accessory-form .dokan-feat-image-upload {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.cca-accessory-form .dokan-feat-image-upload .instruction-inside {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.cca-accessory-form .dokan-feat-image-upload .image-wrap {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+}
+
+.cca-accessory-form .dokan-feat-image-upload .image-wrap img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.cca-accessory-form .dokan-feat-image-upload .dokan-remove-feat-image {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(231, 76, 60, 0.9);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.cca-accessory-form .product_images {
+    list-style: none;
+    margin: 0;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 100px;
+    align-items: center;
+    justify-content: center;
+}
+
+.cca-accessory-form .product_images li {
+    width: 80px;
+    height: 80px;
+    position: relative;
+    border: 2px dashed #ddd;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.cca-accessory-form .product_images li img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cca-accessory-form .product_images li .action-delete {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(231, 76, 60, 0.9);
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.cca-accessory-form .add-product-images {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    color: #782112;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 0 15px 15px;
+}
+
+.cca-accessory-form .add-product-images:hover {
+    color: #5c1a0e;
+}
+
+/* ============================================
+   STEP ACTIONS (Next/Back/Submit Buttons)
+   ============================================ */
+.cca-accessory-form .cca-step-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #eee;
+}
+
+.cca-accessory-form .cca-btn-next,
+.cca-accessory-form .cca-btn-submit {
+    padding: 12px 40px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+    background: #782112;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.cca-accessory-form .cca-btn-next:hover,
+.cca-accessory-form .cca-btn-submit:hover {
+    background: #5c1a0e;
+}
+
+.cca-accessory-form .cca-btn-prev {
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid #ccc;
+    border-radius: 0;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cca-accessory-form .cca-btn-prev:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+/* ============================================
+   DISCLAIMER
+   ============================================ */
+.cca-accessory-form .cca-disclaimer-section {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 20px 24px;
+    background: #fdf8f6;
+    border: 1px solid #d4a08a;
+    border-left: 4px solid #782112;
+    border-radius: 0;
+}
+
+.cca-accessory-form .cca-disclaimer-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.cca-accessory-form .cca-disclaimer-label input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: #782112;
+}
+
+.cca-accessory-form .cca-disclaimer-text {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.cca-accessory-form .cca-disclaimer-text a {
+    color: #782112;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cca-accessory-form .cca-disclaimer-text a:hover {
+    color: #5c1a0e;
+}
+
+/* ============================================
+   PRODUCTS LISTING TABLE
+   ============================================ */
+.cca-products-listing .product-listing-table img {
+    border-radius: 4px;
+}
+
+.cca-products-listing .dokan-pagination-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Empty State */
+.cca-empty-state {
+    background: #fff;
+    border: 2px solid #782112;
+    border-radius: 4px;
+    text-align: left;
+    padding: 15px 20px;
+}
+
+.cca-empty-state p {
+    margin: 0;
+    font-size: 16px;
+    color: #000;
+}
+
+.cca-empty-state-icon {
+    color: #000;
+    margin-right: 6px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .cca-accessory-form .cca-field-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .cca-accessory-form .cca-field-label {
+        flex: none;
+        width: 100%;
+    }
+
+    .cca-accessory-form .cca-field-input {
+        width: 100%;
+    }
+
+    .cca-accessory-form .cca-step-actions {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .cca-accessory-form .cca-btn-next,
+    .cca-accessory-form .cca-btn-prev,
+    .cca-accessory-form .cca-btn-submit {
+        width: 100%;
+        text-align: center;
+    }
+
+    .cca-accessory-form .cca-delivery-country-picker {
+        margin-left: 0;
+        width: 100%;
+    }
+}

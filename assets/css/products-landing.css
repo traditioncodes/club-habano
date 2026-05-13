@@ -1,0 +1,149 @@
+/* ============================================
+   PRODUCTS LANDING PAGE
+   ============================================ */
+
+/* Action Cards Grid */
+.cca-product-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+/* Card Base */
+.cca-action-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 20px;
+    background: #fff;
+    border: 2px solid #e8e8e8;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+a.cca-action-card:hover {
+    border-color: #782112;
+    box-shadow: 0 2px 8px rgba(120, 33, 18, 0.12);
+    text-decoration: none;
+    color: #333;
+}
+
+/* Card Icon */
+.cca-action-card__icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fdf0ef;
+    border-radius: 8px;
+    color: #782112;
+    font-size: 18px;
+}
+
+/* Card Content */
+.cca-action-card__content h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+.cca-action-card__content p {
+    margin: 0;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Disabled Card */
+.cca-action-card--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #fafafa;
+}
+
+.cca-action-card--disabled .cca-action-card__icon {
+    background: #f0f0f0;
+    color: #999;
+}
+
+.cca-action-card__lock {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 12px;
+    color: #999;
+}
+
+/* Coming Soon Card */
+.cca-action-card--coming-soon {
+    cursor: default;
+    border-style: dashed;
+}
+
+.cca-action-card--coming-soon .cca-action-card__icon {
+    background: #f5f5f5;
+    color: #aaa;
+}
+
+/* ============================================
+   TYPE BADGES
+   ============================================ */
+.cca-type-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cca-type-badge--auction {
+    background: #fdf0ef;
+    color: #782112;
+}
+
+.cca-type-badge--accessory {
+    background: #eef6ff;
+    color: #2563a8;
+}
+
+.cca-type-badge--buynow {
+    background: #f0faf0;
+    color: #1a7a2e;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.cca-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #777;
+}
+
+.cca-empty-state-icon {
+    margin-right: 6px;
+    color: #999;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .cca-product-actions {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cca-action-card {
+        padding: 16px;
+    }
+}

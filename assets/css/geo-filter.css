@@ -1,0 +1,66 @@
+/* ============================================
+   GEO-FILTER — Restricted product styles
+   ============================================ */
+
+/* Badge shown on products that don't ship to buyer's country */
+.cca-no-ship-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #8c8c8c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    border-radius: 3px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+/* Restricted row/tile — dim the action buttons */
+.cca-geo-restricted .cca-btn-cart,
+.cca-geo-restricted .cca-carousel-btn-buy,
+.cca-geo-restricted .cca-carousel-btn-bid,
+.cca-geo-restricted .add_to_cart_button,
+.cca-geo-restricted button[type="submit"] {
+    pointer-events: none;
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Single product page notice */
+.cca-no-ship-notice {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #fdf0ef;
+    border-left: 4px solid #782112;
+    color: #333;
+    font-size: 14px;
+}
+
+.cca-no-ship-notice i {
+    margin-right: 6px;
+    color: #782112;
+}
+
+/* Instock cigars table: badge in action column */
+.cca-instock-table .cca-no-ship-badge {
+    font-size: 10px;
+    padding: 3px 8px;
+}
+
+/* Live auctions grid: badge centered in actions area */
+.cca-carousel-actions .cca-no-ship-badge {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 10px;
+    padding: 5px 10px;
+}
+
+/* Auction archive cards: badge centered in actions area */
+.cca-auction-actions .cca-no-ship-badge {
+    display: block;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 11px;
+}

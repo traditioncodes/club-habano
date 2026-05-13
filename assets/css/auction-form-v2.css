@@ -1,0 +1,46 @@
+/**
+ * Custom Cigar Auction - Form V2 Styles
+ * Extends Dokan's existing form
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* Auction Fields Section */
+.cca-auction-fields-section {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    margin-top: 20px;
+    border: 1px solid #e5e5e5;
+}
+
+.cca-auction-fields-section h3 {
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+}
+
+.cca-auction-fields-section .dokan-form-group {
+    margin-bottom: 20px;
+}
+
+.cca-auction-fields-section .required {
+    color: #e74c3c;
+    margin-left: 3px;
+}
+
+.cca-auction-fields-section .help-text {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+    margin-top: 5px;
+}
+
+/* Read-only fields */
+.cca-auction-fields-section input[readonly] {
+    background-color: #f5f5f5 !important;
+    cursor: not-allowed;
+    opacity: 0.8;
+}

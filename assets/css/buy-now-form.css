@@ -1,0 +1,13 @@
+/**
+ * Buy Now Cigars Form - Additional Styles
+ *
+ * Extends auction-form.css (loaded as shared base).
+ * Only contains overrides specific to the 4-step buy-now form.
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* No additional overrides needed at this time.
+   The 4-step progress bar adapts naturally from
+   auction-form.css since steps use flexbox. */

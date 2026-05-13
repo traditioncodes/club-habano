@@ -1,0 +1,286 @@
+/**
+ * Shared Brand Filter - Multi-Select Dropdown
+ *
+ * Standardized brand filter component used across all archive pages
+ * (Live Auctions, Accessories, In Stock Cigars)
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   BRAND FILTER SECTION
+   ============================================ */
+
+.cca-brand-filter {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+aside.cca-accessories-sidebar {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+aside.cca-accessories-sidebar > .cca-brand-filter-clear {
+    margin-top: 10px;
+}
+
+.cca-brand-filter:last-child {
+    border-bottom: none;
+}
+
+.cca-brand-filter-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    letter-spacing: 0.5px;
+    margin: 0 0 15px 0;
+    padding: 0;
+    text-transform: uppercase;
+}
+
+/* Clear Filters */
+.cca-brand-filter-clear {
+    display: block;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #782112;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #782112;
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+.cca-brand-filter-clear:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+/* ============================================
+   MULTI-SELECT DROPDOWN
+   ============================================ */
+
+.cca-multiselect {
+    /* no positioning needed - dropdown flows inline */
+}
+
+/* Trigger Button */
+.cca-multiselect-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+.cca-multiselect-trigger:hover {
+    border-color: #782112;
+}
+
+.cca-multiselect.open .cca-multiselect-trigger {
+    border-color: #782112;
+}
+
+.cca-multiselect-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cca-multiselect-arrow {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: #999999;
+    transition: transform 0.2s ease;
+}
+
+.cca-multiselect.open .cca-multiselect-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.cca-multiselect-dropdown {
+    display: none;
+    background-color: #ffffff;
+    border: 1px solid #782112;
+    border-top: none;
+}
+
+.cca-multiselect.open .cca-multiselect-dropdown {
+    display: block;
+}
+
+/* Search Input */
+.cca-multiselect-search {
+    position: relative;
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cca-multiselect-search-input {
+    width: 100%;
+    padding: 8px 36px 8px 12px;
+    font-size: 14px;
+    color: #333333;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    background-color: #ffffff;
+    outline: none;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.cca-multiselect-search-input::placeholder {
+    color: #999999;
+}
+
+.cca-multiselect-search-input:focus {
+    border-color: #782112;
+}
+
+.cca-multiselect-search-icon {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    color: #999999;
+}
+
+/* Items List */
+.cca-multiselect-list {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.cca-multiselect-item {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-multiselect-item:last-child {
+    border-bottom: none;
+}
+
+.cca-multiselect-item.cca-ms-hidden {
+    display: none;
+}
+
+.cca-multiselect-item::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Item Label */
+.cca-multiselect-label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    margin: 0;
+}
+
+.cca-multiselect-label:hover {
+    background-color: #faf8f8;
+}
+
+/* Checkbox */
+.cca-multiselect-checkbox {
+    width: 18px;
+    height: 18px;
+    margin: 0 !important;
+    cursor: pointer;
+    accent-color: #782112;
+    flex-shrink: 0;
+}
+
+/* Item Name */
+.cca-multiselect-name {
+    flex: 1;
+    color: #333333;
+}
+
+.cca-multiselect-label:hover .cca-multiselect-name {
+    color: #782112;
+}
+
+/* Item Count - circular badge */
+.cca-multiselect-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 6px;
+    font-size: 12px;
+    color: #666666;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Active/checked item */
+.cca-multiselect-item.active .cca-multiselect-label {
+    background-color: #faf8f8;
+}
+
+.cca-multiselect-item.active .cca-multiselect-name {
+    color: #782112;
+    font-weight: 600;
+}
+
+.cca-multiselect-item.active .cca-multiselect-count {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media screen and (max-width: 991px) {
+    /* Filters stack vertically on mobile - no special overrides needed */
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-multiselect-trigger:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #782112;
+}
+
+.cca-multiselect-search-input:focus,
+.cca-multiselect-checkbox:focus,
+.cca-multiselect-label:focus-within,
+.cca-brand-filter-clear:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}

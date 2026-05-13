@@ -1,0 +1,158 @@
+/* ============================================
+   HIDE DEFAULT DOKAN SIDEBAR
+   ============================================ */
+.dokan-dashboard .dokan-dash-sidebar {
+    display: none !important;
+}
+
+.dokan-dashboard .dokan-dashboard-content {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+}
+
+/* ============================================
+   NAVIGATION TILES
+   ============================================ */
+.cca-nav-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.cca-nav-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 16px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    text-decoration: none !important;
+    color: #000;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    text-align: center;
+    min-height: 100px;
+}
+
+.cca-nav-tile:hover {
+    border-color: #782112;
+    box-shadow: 0 2px 8px rgba(120, 33, 18, 0.12);
+    color: #782112;
+    text-decoration: none !important;
+}
+
+.cca-nav-tile:focus {
+    outline: none;
+}
+
+.cca-nav-tile:focus-visible {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+/* Active state */
+.cca-nav-tile--active,
+.cca-nav-tile--active:hover {
+    border-color: #782112;
+    color: #782112;
+    background: #fdf6f5;
+    box-shadow: 0 1px 4px rgba(120, 33, 18, 0.08);
+}
+
+/* Icon */
+.cca-nav-tile__icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+/* Label */
+.cca-nav-tile__label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+
+/* Tablet: 2x2 grid */
+@media (max-width: 768px) {
+    .cca-nav-tiles {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .cca-nav-tile {
+        padding: 16px 12px;
+        min-height: 80px;
+    }
+
+    .cca-nav-tile__icon {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .cca-nav-tile__label {
+        font-size: 11px;
+    }
+}
+
+/* Small mobile: compact 2x2 */
+@media (max-width: 480px) {
+    .cca-nav-tiles {
+        gap: 8px;
+    }
+
+    .cca-nav-tile {
+        padding: 12px 8px;
+        min-height: 64px;
+    }
+
+    .cca-nav-tile__icon {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+
+    .cca-nav-tile__label {
+        font-size: 10px;
+    }
+}
+
+/* ============================================
+   MY ACCOUNT PAGE OVERRIDES
+   ============================================ */
+
+/* 3-column tile grid for My Account */
+.cca-nav-tiles--myaccount {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Hide Woodmart My Account sidebar (heading + nav wrapper) */
+.woocommerce-account .wd-my-account-sidebar {
+    display: none !important;
+}
+
+/* Hide default WooCommerce sidebar nav (fallback) */
+.woocommerce-account .woocommerce-MyAccount-navigation {
+    display: none !important;
+}
+
+/* Make My Account content full width */
+.woocommerce-account .woocommerce-MyAccount-content {
+    flex: 1 0 100% !important;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+@media (max-width: 768px) {
+    .cca-nav-tiles--myaccount {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

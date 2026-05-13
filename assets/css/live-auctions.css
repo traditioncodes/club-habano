@@ -1,0 +1,325 @@
+/**
+ * Live Auctions Archive Styles
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* Wrapper */
+.cca-live-auctions-wrapper {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.content-half-part:first-child {
+    padding-right: 0px !important;
+}
+
+.content-half-part {
+    width: 100% !important;
+    float: left;
+}
+
+/* Grid Layout */
+.cca-auctions-grid {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.cca-auctions-grid.cca-columns-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.cca-auctions-grid.cca-columns-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* Auction Item Card */
+.cca-auction-item {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.cca-auction-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Image Section */
+.cca-auction-image {
+    position: relative;
+    overflow: hidden;
+    background: #f5f5f5;
+    aspect-ratio: 1;
+}
+
+.cca-auction-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.cca-auction-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cca-auction-item:hover .cca-auction-image img {
+    transform: scale(1.05);
+}
+
+/* Content Section */
+.cca-auction-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Title */
+.cca-auction-title {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    min-height: 44px;
+}
+
+.cca-auction-title a {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-auction-title a:hover {
+    color: #782112;
+}
+
+/* Countdown Row */
+.cca-countdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-clock-icon {
+    color: #999999;
+    flex-shrink: 0;
+}
+
+.cca-time-remaining {
+    color: #333333;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Meta Information */
+.cca-auction-meta {
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.cca-meta-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    font-size: 14px;
+}
+
+.cca-meta-label {
+    color: #666666;
+    font-weight: 400;
+}
+
+.cca-meta-value {
+    color: #000000;
+    font-weight: 500;
+    text-align: right;
+}
+
+.cca-meta-value.cca-price {
+    color: #782112;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.cca-auction-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.cca-btn {
+    flex: 1;
+    padding: 12px 16px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+}
+
+.cca-btn-primary {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+.cca-btn-primary:hover {
+    background-color: #5a1a0e;
+    color: #ffffff;
+}
+
+.cca-btn-secondary {
+    background-color: #ffffff;
+    color: #782112;
+    border: 2px solid #782112;
+}
+
+.cca-btn-secondary:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+/* No Auctions Message */
+.cca-no-auctions {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f9f9;
+    border-radius: 0px;
+}
+
+.cca-no-auctions p {
+    margin: 0;
+    font-size: 18px;
+    color: #666666;
+}
+
+/* Pagination */
+.cca-pagination {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.cca-pagination ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cca-pagination li {
+    margin: 0;
+}
+
+.cca-pagination a,
+.cca-pagination span {
+    display: block;
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cca-pagination a:hover {
+    background: #782112;
+    color: #ffffff;
+    border-color: #782112;
+}
+
+.cca-pagination .current {
+    background: #782112;
+    color: #ffffff;
+    border-color: #782112;
+}
+
+.cca-pagination .dots {
+    border: none;
+    background: transparent;
+    color: #666666;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+    .cca-auctions-grid.cca-columns-4,
+    .cca-auctions-grid.cca-columns-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 992px) {
+    .cca-auctions-grid.cca-columns-4,
+    .cca-auctions-grid.cca-columns-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cca-auction-title {
+        font-size: 15px;
+        min-height: auto;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .cca-auctions-grid.cca-columns-4,
+    .cca-auctions-grid.cca-columns-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .cca-auction-content {
+        padding: 15px;
+    }
+
+    .cca-auction-actions {
+        flex-direction: column;
+    }
+
+    .cca-btn {
+        width: 100%;
+    }
+
+    .cca-pagination a,
+    .cca-pagination span {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Accessibility */
+.cca-btn:focus,
+.cca-auction-title a:focus,
+.cca-pagination a:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+/* Loading State (optional) */
+.cca-auction-item.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}

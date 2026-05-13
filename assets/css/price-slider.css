@@ -1,0 +1,203 @@
+/**
+ * Price Range Slider Styles
+ *
+ * Dual-handle price slider for In Stock Cigars sidebar
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   PRICE FILTER SECTION
+   ============================================ */
+
+.cca-price-filter {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.cca-price-filter:last-child {
+    border-bottom: none;
+}
+
+/* ============================================
+   PRICE VALUES DISPLAY
+   ============================================ */
+
+.cca-price-values {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.cca-price-val-sep {
+    color: #999999;
+}
+
+/* ============================================
+   SLIDER TRACK & FILL
+   ============================================ */
+
+.cca-price-slider-track {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    margin-bottom: 24px;
+}
+
+.cca-price-slider-fill {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    background-color: #782112;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+/* ============================================
+   RANGE INPUTS (overlapping)
+   ============================================ */
+
+.cca-price-range {
+    position: absolute;
+    top: -50%;
+    transform: translateY(-50%);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+    z-index: 2;
+    height: 30px;
+}
+
+.cca-price-range-max {
+    z-index: 3;
+}
+
+/* WebKit thumb */
+.cca-price-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #782112;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 1px 3px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cca-price-range::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 2px 6px rgba(120, 33, 18, 0.25);
+    transform: scale(1.15);
+}
+
+.cca-price-range::-webkit-slider-thumb:active {
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 2px 8px rgba(120, 33, 18, 0.35);
+    transform: scale(1.2);
+}
+
+/* WebKit track (invisible) */
+.cca-price-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    border: none;
+}
+
+/* Firefox thumb */
+.cca-price-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #782112;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 1px 3px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cca-price-range::-moz-range-thumb:hover {
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 2px 6px rgba(120, 33, 18, 0.25);
+    transform: scale(1.15);
+}
+
+.cca-price-range::-moz-range-thumb:active {
+    box-shadow: 0 0 0 1px rgba(120, 33, 18, 0.3), 0 2px 8px rgba(120, 33, 18, 0.35);
+    transform: scale(1.2);
+}
+
+/* Firefox track (invisible) */
+.cca-price-range::-moz-range-track {
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    border: none;
+}
+
+/* ============================================
+   APPLY BUTTON
+   ============================================ */
+
+.cca-price-apply-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #782112;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cca-price-apply-btn:hover {
+    background-color: #5a1a0d;
+}
+
+.cca-price-apply-btn.cca-price-changed {
+    animation: cca-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes cca-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(120, 33, 18, 0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(120, 33, 18, 0); }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-price-range:focus::-webkit-slider-thumb {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+.cca-price-range:focus::-moz-range-thumb {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+.cca-price-apply-btn:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}

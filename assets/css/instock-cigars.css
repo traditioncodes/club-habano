@@ -1,0 +1,528 @@
+/**
+ * Instock Cigars Styles
+ *
+ * Table list layout with brand filter sidebar
+ * 20% sidebar / 80% main content
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* ============================================
+   WRAPPER LAYOUT - 20/80 Split
+   ============================================ */
+
+.cca-instock-wrapper {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+}
+
+/* ============================================
+   SIDEBAR - 20% Width
+   ============================================ */
+
+.cca-instock-sidebar {
+    flex: 0 0 20%;
+    max-width: 20%;
+    min-width: 180px;
+}
+
+/* Brand filter styles are in shared brand-filter.css */
+
+/* ============================================
+   MAIN CONTENT - 80% Width
+   ============================================ */
+
+.cca-instock-main {
+    flex: 0 0 80%;
+    max-width: 80%;
+    min-width: 0;
+}
+
+/* ============================================
+   SORTING TOOLBAR
+   ============================================ */
+
+.cca-instock-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    width: 33%;
+    margin-left: auto;
+}
+
+.cca-sorting-label {
+    font-size: 14px;
+    color: #666666;
+}
+
+.cca-instock-sorting-select {
+    padding: 10px 40px 10px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 180px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cca-instock-sorting-select:hover {
+    border-color: #782112;
+}
+
+.cca-instock-sorting-select:focus {
+    outline: none;
+    border-color: #782112;
+    box-shadow: 0 0 0 2px rgba(120, 33, 18, 0.1);
+}
+
+/* ============================================
+   PRODUCT TABLE
+   ============================================ */
+
+.cca-instock-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cca-instock-table thead {
+    display: table-header-group;
+}
+
+.cca-instock-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cca-instock-table th.cca-col-brand {
+    width: auto;
+}
+
+.cca-instock-table th.cca-col-vitola {
+    width: auto;
+}
+
+.cca-instock-table th.cca-col-packaging {
+    width: auto;
+}
+
+.cca-instock-table th.cca-col-year {
+    width: 80px;
+}
+
+.cca-instock-table th.cca-col-seller {
+    width: 120px;
+}
+
+.cca-instock-table th.cca-col-price {
+    text-align: right;
+    width: 100px;
+}
+
+.cca-instock-table th.cca-col-action {
+    text-align: right;
+    width: 130px;
+}
+
+/* Table Rows */
+.cca-product-row {
+    border-bottom: 1px solid #e5e5e5;
+    transition: background-color 0.2s ease;
+}
+
+.cca-product-row:hover {
+    background-color: #fafafa;
+}
+
+.cca-product-row:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.cca-product-row:nth-child(even):hover {
+    background-color: #f5f5f5;
+}
+
+/* Table Cells */
+.cca-instock-table td {
+    padding: 10px 15px;
+    vertical-align: middle;
+}
+
+.cca-col-name {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cca-product-link {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cca-product-link:hover {
+    color: #782112;
+}
+
+.cca-product-link strong {
+    color: #000000;
+    font-weight: 700;
+}
+
+/* Product title (no link) */
+.cca-product-title {
+    color: #000000;
+    font-weight: 500;
+}
+
+.cca-format {
+    color: #000000;
+    font-weight: 600;
+}
+
+/* Seller Column */
+.cca-col-seller {
+    color: #333333;
+    font-size: 14px;
+}
+
+/* Price Column */
+.cca-col-price {
+    text-align: right;
+    white-space: nowrap;
+    width: 100px;
+    color: #000000;
+}
+
+/* WooCommerce price styling overrides */
+.cca-instock-table .woocommerce-Price-amount {
+    font-weight: 400;
+    color: #000000;
+}
+
+/* Year Column */
+.cca-col-year {
+    text-align: right;
+    white-space: nowrap;
+    width: 80px;
+    color: #000000;
+}
+
+/* Action Column */
+.cca-col-action {
+    text-align: right;
+    width: 140px;
+    white-space: nowrap;
+}
+
+.cca-instock-table td.cca-col-action {
+    vertical-align: middle;
+}
+
+.cca-btn-cart {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #782112;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.cca-btn-cart:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+.cca-btn-cart.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.cca-btn-cart.added {
+    background-color: #28a745;
+    color: #ffffff;
+    border-color: #28a745;
+}
+
+/* View Cart link that appears after adding to cart */
+.cca-col-action .added_to_cart,
+.cca-instock-table .added_to_cart {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #782112;
+    text-decoration: none;
+    text-align: center;
+}
+
+.cca-col-action .added_to_cart:hover,
+.cca-instock-table .added_to_cart:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   NO PRODUCTS MESSAGE
+   ============================================ */
+
+.cca-no-products {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f9f9f9;
+}
+
+.cca-no-products p {
+    margin: 0;
+    font-size: 16px;
+    color: #666666;
+}
+
+/* ============================================
+   LOAD MORE BUTTON
+   ============================================ */
+
+.cca-instock-wrapper ~ .cca-load-more-wrapper,
+.cca-instock-main .cca-load-more-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.cca-load-more-btn {
+    padding: 15px 50px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border: 2px solid #782112;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cca-load-more-btn:hover {
+    background-color: #782112;
+    color: #ffffff;
+}
+
+.cca-load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cca-load-more-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media screen and (max-width: 991px) {
+    .cca-instock-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .cca-instock-sidebar {
+        flex: none;
+        max-width: 100%;
+        min-width: auto;
+        width: 100%;
+    }
+
+    .cca-instock-main {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .cca-instock-table td,
+    .cca-instock-table th {
+        padding: 8px 8px;
+        font-size: 13px;
+    }
+
+    /* Hide packaging and seller on tablet */
+    .cca-instock-table th.cca-col-packaging,
+    .cca-instock-table td.cca-col-packaging,
+    .cca-instock-table th.cca-col-seller,
+    .cca-instock-table td.cca-col-seller {
+        display: none;
+    }
+
+    .cca-btn-cart {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
+
+@media screen and (max-width: 575px) {
+    .cca-instock-table {
+        font-size: 12px;
+    }
+
+    .cca-instock-table td {
+        padding: 6px 6px;
+    }
+
+    /* Also hide year on small mobile */
+    .cca-instock-table th.cca-col-year,
+    .cca-instock-table td.cca-col-year {
+        display: none;
+    }
+
+    .cca-col-action {
+        width: auto;
+    }
+
+    .cca-btn-cart {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+.cca-product-link:focus,
+.cca-btn-cart:focus,
+.cca-load-more-btn:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   PERMISSION MODAL
+   ============================================ */
+
+.cca-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cca-modal-content {
+    background: #ffffff;
+    border-radius: 8px;
+    max-width: 440px;
+    width: 90%;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cca-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+
+.cca-modal-close:hover {
+    color: #333;
+}
+
+.cca-modal-body {
+    margin-bottom: 24px;
+}
+
+.cca-modal-message {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+    text-align: center;
+}
+
+.cca-modal-footer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.cca-modal-btn-primary {
+    display: inline-block;
+    padding: 10px 24px;
+    background-color: #782112;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s;
+}
+
+.cca-modal-btn-primary:hover {
+    background-color: #5a1a0e;
+    color: #ffffff !important;
+}
+
+.cca-modal-btn-secondary {
+    padding: 10px 24px;
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cca-modal-btn-secondary:hover {
+    background-color: #e0e0e0;
+}

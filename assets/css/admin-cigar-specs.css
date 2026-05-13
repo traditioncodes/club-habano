@@ -1,0 +1,130 @@
+/* Admin: Cigar Specs Management */
+
+.cca-admin-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.cca-admin-filters select,
+.cca-admin-filters input[type="search"] {
+    max-width: 250px;
+}
+
+.cca-admin-count {
+    margin-left: 8px;
+    color: #646970;
+    font-style: italic;
+}
+
+/* Table columns — all percentages so .wp-list-table.fixed distributes width predictably */
+.column-image { width: 7%; min-width: 70px; text-align: center; }
+.column-brand { width: 15%; }
+.column-vitola { width: 22%; }
+.column-ring-gauge { width: 8%; }
+.column-length { width: 8%; }
+.column-packaging { width: 18%; }
+.column-actions { width: 22%; }
+
+.column-actions .button {
+    margin-right: 4px;
+}
+
+/* Thumbnails in list view */
+.cca-thumb-link {
+    display: inline-block;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.cca-thumb {
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #dcdcde;
+    background: #f6f7f7;
+}
+
+.cca-thumb-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #a7aaad;
+    font-size: 24px;
+    font-weight: 300;
+    border-style: dashed;
+}
+
+.cca-thumb-link:hover .cca-thumb-placeholder {
+    color: #2271b1;
+    border-color: #2271b1;
+}
+
+/* Image picker on edit form */
+.cca-image-picker .cca-image-preview {
+    margin-bottom: 8px;
+    min-height: 0;
+}
+
+.cca-image-picker .cca-image-preview img {
+    max-width: 240px;
+    height: auto;
+    border: 1px solid #dcdcde;
+    border-radius: 3px;
+    background: #fff;
+}
+
+.cca-image-picker .cca-image-actions {
+    margin: 4px 0 4px;
+}
+
+.cca-image-picker .cca-image-actions .button {
+    margin-right: 6px;
+}
+
+/* Packaging tooltip */
+.cca-packaging-tooltip {
+    cursor: help;
+    color: #2271b1;
+    margin-left: 4px;
+}
+
+/* Edit form: Packaging repeater */
+.cca-packaging-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cca-packaging-row input {
+    flex: 1;
+}
+
+.cca-remove-packaging {
+    color: #b32d2e !important;
+    border-color: #b32d2e !important;
+    min-width: 28px;
+}
+
+#cca-add-packaging {
+    margin-top: 4px;
+}
+
+/* Edit form */
+.cca-admin-spec-form .form-table th {
+    width: 160px;
+}
+
+.cca-admin-spec-form .required {
+    color: #d63638;
+}
+
+/* Migration page */
+#cca-migration-status .spinner {
+    visibility: visible;
+}

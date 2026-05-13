@@ -1,0 +1,257 @@
+/**
+ * Shop Archive Auction Product Styles
+ *
+ * Styles for auction products displayed on WooCommerce shop/archive pages
+ *
+ * @package Custom_Cigar_Auction
+ * @version 1.0.0
+ */
+
+/* Auction Product Card Override */
+.cca-auction-product {
+    background: #ffffff !important;
+    border: 1px solid #e5e5e5 !important;
+    border-radius: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.cca-auction-product:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Inner Card Wrapper */
+.cca-auction-card-inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Image Section */
+.cca-auction-product .cca-auction-image {
+    position: relative;
+    overflow: hidden;
+    background: #f5f5f5;
+    aspect-ratio: 1;
+}
+
+.cca-auction-product .cca-auction-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.cca-auction-product .cca-auction-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.cca-auction-product:hover .cca-auction-image img {
+    transform: scale(1.05);
+}
+
+/* Content Section */
+.cca-auction-product .cca-auction-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Title */
+.cca-auction-product .cca-auction-title {
+    margin: 0 0 12px 0 !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    min-height: auto !important;
+}
+
+.cca-auction-product .cca-auction-title a {
+    color: #000000 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.cca-auction-product .cca-auction-title a:hover {
+    color: #782112 !important;
+}
+
+/* Countdown Row */
+.cca-auction-product .cca-countdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 0;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cca-auction-product .cca-clock-icon {
+    color: #999999;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.cca-auction-product .cca-time-remaining {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Meta Information */
+.cca-auction-product .cca-auction-meta {
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.cca-auction-product .cca-meta-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+    font-size: 13px;
+}
+
+.cca-auction-product .cca-meta-label {
+    color: #666666;
+    font-weight: 400;
+}
+
+.cca-auction-product .cca-meta-value {
+    color: #000000;
+    font-weight: 500;
+    text-align: right;
+}
+
+.cca-auction-product .cca-meta-value.cca-price {
+    color: #782112;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.cca-auction-product .cca-auction-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.cca-auction-product .cca-btn {
+    flex: 1;
+    padding: 10px 12px;
+    text-align: center;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+}
+
+.cca-auction-product .cca-btn-primary {
+    background-color: #782112 !important;
+    color: #ffffff !important;
+}
+
+.cca-auction-product .cca-btn-primary:hover {
+    background-color: #5a1a0e !important;
+    color: #ffffff !important;
+}
+
+.cca-auction-product .cca-btn-secondary {
+    background-color: #ffffff !important;
+    color: #782112 !important;
+    border: 2px solid #782112 !important;
+}
+
+.cca-auction-product .cca-btn-secondary:hover {
+    background-color: #782112 !important;
+    color: #ffffff !important;
+}
+
+/* Loading State */
+.cca-auction-product.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.cca-auction-product .cca-btn.loading {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Hide default WooCommerce elements that may bleed through */
+.cca-auction-product .woocommerce-loop-product__title,
+.cca-auction-product .price,
+.cca-auction-product .star-rating,
+.cca-auction-product .add_to_cart_button,
+.cca-auction-product .onsale {
+    display: none !important;
+}
+
+/* Woodmart Theme Overrides */
+.cca-auction-product .product-element-top,
+.cca-auction-product .product-image-link,
+.cca-auction-product .hover-img,
+.cca-auction-product .wd-buttons,
+.cca-auction-product .wd-compare-btn,
+.cca-auction-product .wd-wishlist-btn,
+.cca-auction-product .quick-view,
+.cca-auction-product .wrapp-swatches,
+.cca-auction-product .wd-product-cats,
+.cca-auction-product .wd-entities-title,
+.cca-auction-product .wd-product-rating-wrap,
+.cca-auction-product .wd-add-btn,
+.cca-auction-product .hover-content,
+.cca-auction-product .hover-content-inner {
+    display: none !important;
+}
+
+/* Ensure our content shows properly in Woodmart grid */
+.cca-auction-product .cca-auction-card-inner {
+    position: relative;
+    z-index: 10;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .cca-auction-product .cca-auction-content {
+        padding: 15px;
+    }
+
+    .cca-auction-product .cca-auction-title {
+        font-size: 14px !important;
+    }
+
+    .cca-auction-product .cca-meta-grid {
+        font-size: 12px;
+    }
+
+    .cca-auction-product .cca-btn {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cca-auction-product .cca-auction-actions {
+        flex-direction: column;
+    }
+
+    .cca-auction-product .cca-btn {
+        width: 100%;
+    }
+}
+
+/* Accessibility */
+.cca-auction-product .cca-btn:focus,
+.cca-auction-product .cca-auction-title a:focus {
+    outline: 2px solid #782112;
+    outline-offset: 2px;
+}
